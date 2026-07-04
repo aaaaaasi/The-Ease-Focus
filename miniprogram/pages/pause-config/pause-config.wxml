@@ -1,0 +1,47 @@
+<!--pages/pause-config/pause-config.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+
+  <!-- 总开关 -->
+  <view class="config-card">
+    <view class="card-header">
+      <view class="header-left">
+        <text class="title">{{translations.enable}}</text>
+        <text class="desc">{{translations.enableDesc}}</text>
+      </view>
+      <switch checked="{{enabled}}" color="{{themeColor}}" bindchange="onToggleEnabled" />
+    </view>
+  </view>
+
+  <!-- 详细设置 -->
+  <view class="config-card" wx:if="{{enabled}}">
+    <!-- 提醒间隔 -->
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-title">{{translations.interval}}</text>
+        <text class="item-desc">{{translations.intervalDesc}}</text>
+      </view>
+      <picker bindchange="onIntervalChange" value="{{intervalIndex}}" range="{{intervals}}">
+        <view class="picker-val">
+          {{intervals[intervalIndex]}}
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 震动提醒 -->
+    <view class="setting-item">
+      <view class="item-left">
+        <text class="item-title">{{translations.vibration}}</text>
+        <text class="item-desc">{{translations.vibrationDesc}}</text>
+      </view>
+      <switch checked="{{vibration}}" color="{{themeColor}}" bindchange="onToggleVibration" />
+    </view>
+  </view>
+
+  <view class="tip-section">
+    <text class="tip-text">{{translations.tip}}</text>
+  </view>
+
+</view>

@@ -1,0 +1,48 @@
+<!--miniprogram/pages/medal-wall/medal-wall.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- 头部用户信息 -->
+  <view class="header">
+    <view class="user-row">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}"></image>
+      <image class="avatar-default" src="/image/icon_avatar_default.svg" wx:else mode="aspectFit"></image>
+      <view class="user-text">
+        <text class="nickname">{{userInfo.nickName || translations.focusMaster}}</text>
+        <text class="title-badge">{{translations.titleBadge}}</text>
+      </view>
+    </view>
+    <view class="brand">
+      <view class="brand-dot" style="background: {{themeColor}}"></view>
+      <text>{{translations.brandName}}</text>
+    </view>
+  </view>
+
+  <!-- 勋章墙主体 -->
+  <view class="wall-content">
+    <text class="wall-title">{{translations.wallTitle}}</text>
+    <text class="wall-count">—— {{translations.wallCount.replace('{count}', earnedMedals.length)}} ——</text>
+    
+    <view class="medal-grid">
+      <view wx:for="{{earnedMedals}}" wx:key="id" class="medal-card">
+        <view class="medal-icon-wrap" style="background: {{themeColor}}15">
+          <image class="medal-icon" src="{{item.iconEarned}}" mode="aspectFit" lazy-load="true"></image>
+        </view>
+        <text class="medal-name">{{item.name}}</text>
+      </view>
+    </view>
+    
+    <text class="slogan">{{translations.slogan}}</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer">
+    <button class="btn-share" style="background: {{themeColor}}" bindtap="shareWall">
+      <text>📤 {{translations.share}}</text>
+    </button>
+    <button class="btn-save" bindtap="saveToAlbum">
+      <text>📥 {{translations.saveImage}}</text>
+    </button>
+  </view>
+
+  <!-- 隐藏 Canvas -->
+  <canvas type="2d" id="wallCanvas" class="hidden-canvas"></canvas>
+</view>

@@ -1,0 +1,45 @@
+<!--miniprogram/pages/changelog/changelog.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <scroll-view scroll-y="true" class="scroll-body" enhanced="true" show-scrollbar="false">
+
+    <block wx:for="{{versions}}" wx:key="version">
+      <view class="version-block">
+
+        <!-- 版本标题行 -->
+        <view class="version-header">
+          <view class="version-left">
+            <text class="version-number">{{item.version}}</text>
+            <view class="version-label" style="background: {{item.labelColor}}20; border-color: {{item.labelColor}}40">
+              <text style="color: {{item.labelColor}}">{{item.label}}</text>
+            </view>
+          </view>
+          <text class="version-date">{{item.date}}</text>
+        </view>
+
+        <!-- 更改列表 -->
+        <view class="change-list">
+          <view class="change-item" wx:for="{{item.changes}}" wx:key="text" wx:for-item="change">
+            <view class="change-badge change-badge--{{change.type}}">
+              <text>{{change.type === 'new' ? '新' : (change.type === 'improve' ? '优' : '修')}}</text>
+            </view>
+            <text class="change-text">{{change.text}}</text>
+          </view>
+        </view>
+
+      </view>
+
+      <!-- 版本间分隔线（非最后一个） -->
+      <view class="version-divider" wx:if="{{index < versions.length - 1}}"></view>
+    </block>
+
+    <view style="margin: 0 32rpx 32rpx; padding: 20rpx; background: rgba(255, 69, 58, 0.1); border: 1rpx solid rgba(255, 69, 58, 0.3); border-radius: 12rpx; text-align: center;">
+      <text style="color: #FF453A; font-size: 24rpx; font-weight: bold;">{{aiWarning}}</text>
+    </view>
+    
+    <view class="footer-note">
+      <text class="footer-by">By UWNE</text>
+      <text class="footer-thanks">感谢每一位使用者</text>
+    </view>
+
+  </scroll-view>
+</view>

@@ -1,0 +1,33 @@
+<!-- miniprogram/pages/onboarding/onboarding.wxml -->
+<view class="container" bindtap="onScreenTap">
+
+  <!-- ── 常驻：左上角低调退出提示 ── -->
+  <text class="exit-hint" style="top: {{exitHintTop}}px; right: {{exitHintRight}}px">{{exitHint}}</text>
+
+  <!-- ── 主内容区（幕间切换时整体淡入淡出）── -->
+  <view class="content {{isTransitioning ? 'content--fading' : ''}} {{currentAct === 3 ? 'content--center' : ''}}">
+
+    <!-- 第三幕：呼吸光晕（仅在 Act 3 渲染）-->
+    <view wx:if="{{currentAct === 3}}" class="orb-wrap">
+      <view class="orb"></view>
+    </view>
+
+    <!-- 文字区域 -->
+    <view class="text-block">
+      <text class="title {{currentAct === 2 ? 'title--act2' : ''}} {{currentAct === 3 ? 'title--act3' : ''}}">{{displayTitle}}</text>
+      <text class="subtitle {{subVisible ? 'subtitle--visible' : ''}}">{{displaySub}}</text>
+    </view>
+
+  </view>
+
+  <!-- ── 底部操作区（打字完成后淡入）── -->
+  <view class="nav {{showNav ? 'nav--visible' : ''}}" style="bottom: {{navBottom}}px" catchtap="noop">
+    <view class="nav-btn nav-btn--ghost" catchtap="onLeftBtn">
+      <text class="nav-btn-text">{{leftBtnText}}</text>
+    </view>
+    <view class="nav-btn nav-btn--outline" catchtap="onRightBtn">
+      <text class="nav-btn-text nav-btn-text--primary">{{rightBtnText}}</text>
+    </view>
+  </view>
+
+</view>

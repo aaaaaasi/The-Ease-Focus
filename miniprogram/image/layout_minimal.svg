@@ -1,0 +1,12 @@
+<svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="80" rx="8" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="104" height="64" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  
+  <!-- 极简布局：只有时间显示 -->
+  <rect x="50" y="30" width="20" height="12" rx="3" fill="#13EC5B" opacity="0.3"/>
+  <rect x="50" y="44" width="20" height="4" rx="1" fill="#64748B" opacity="0.4"/>
+  
+  <!-- 极简状态指示 -->
+  <circle cx="60" cy="56" r="2" fill="#13EC5B" opacity="0.6"/>
+  <rect x="64" y="55" width="24" height="2" rx="1" fill="#64748B" opacity="0.5"/>
+</svg>

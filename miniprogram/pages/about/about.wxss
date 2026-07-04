@@ -1,0 +1,296 @@
+/* pages/about/about.wxss */
+
+.container {
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+.scroll-body {
+  height: 100vh;
+}
+
+/* ===== 表情包引流 Banner ===== */
+.banner-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 32rpx;
+  background: #FFFFFF;
+}
+
+.banner-section {
+  width: 750rpx;
+  height: 400rpx;
+  overflow: hidden;
+  background: #F8FAFC;
+  transition: opacity 0.2s ease;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-hover {
+  opacity: 0.85;
+}
+
+.banner-subtext {
+  font-size: 22rpx;
+  color: #475569;
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+/* ===== 应用标识区 ===== */
+.app-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 40rpx 40rpx;
+  gap: 20rpx;
+}
+
+.app-icon-img-wrap {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 40rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(19, 236, 91, 0.2);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.app-icon-hover {
+  transform: scale(0.95);
+  opacity: 0.85;
+}
+
+.app-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-icon-wrap {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(19, 236, 91, 0.2);
+}
+
+.app-icon-bg {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #13EC5B, #0DD04F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-icon-text {
+  font-size: 56rpx;
+  color: #FFFFFF;
+  font-weight: 900;
+}
+
+.app-name {
+  font-size: 56rpx;
+  font-weight: 900;
+  color: #1E293B;
+  letter-spacing: -1rpx;
+}
+
+.version-pill {
+  background: rgba(19, 236, 91, 0.12);
+  border: 1rpx solid rgba(19, 236, 91, 0.3);
+  padding: 8rpx 28rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #16A34A;
+  font-weight: 600;
+}
+
+.changelog-link {
+  margin-top: 12rpx;
+  padding: 6rpx 0;
+}
+
+.changelog-link text {
+  font-size: 24rpx;
+  color: var(--primary-color, #13EC5B);
+  font-weight: 600;
+}
+
+/* ===== Slogan ===== */
+.slogan-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 40rpx 56rpx;
+  gap: 12rpx;
+}
+
+.slogan {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1E293B;
+  letter-spacing: 4rpx;
+}
+
+.slogan-en {
+  font-size: 24rpx;
+  color: #475569;
+  letter-spacing: 1rpx;
+  font-style: italic;
+}
+
+/* 分割线 */
+.divider {
+  height: 16rpx;
+  background: #F8FAFC;
+  border-top: 1rpx solid #F1F5F9;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+/* ===== 折叠信息区块 ===== */
+.section-block {
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #F8FAFC;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.section-icon {
+  font-size: 32rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.section-detail {
+  padding-top: 20rpx;
+}
+
+/* 版权列表 */
+.license-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.license-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: 20rpx;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+}
+
+.license-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.license-author {
+  font-size: 22rpx;
+  color: #475569;
+}
+
+/* 致谢 */
+.credit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  padding: 20rpx;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+}
+
+.credit-text {
+  font-size: 26rpx;
+  color: #64748B;
+}
+
+.credit-brand {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #13EC5B;
+  letter-spacing: 1rpx;
+}
+
+/* AI/工具标签云 */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.ai-tag {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1rpx solid rgba(59, 130, 246, 0.15);
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #3B82F6;
+  font-weight: 500;
+}
+
+.tool-tag {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1rpx solid rgba(139, 92, 246, 0.15);
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #8B5CF6;
+  font-weight: 500;
+}
+
+/* ===== 落款 ===== */
+.footer-sig {
+  padding: 48rpx 40rpx calc(48rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sig-text {
+  font-size: 22rpx;
+  color: #64748B;
+  letter-spacing: 2rpx;
+  font-style: italic;
+}
+
+/* ===== 深色模式 ===== */
+@media (prefers-color-scheme: dark) {
+  .container, .banner-wrapper { background: #0F172A; }
+  .banner-section { background: #1A2535; }
+  .app-name { color: #F1F5F9; }
+  .slogan { color: #F1F5F9; }
+  .divider { background: #1A2535; border-color: #2A3A4A; }
+  .section-block { border-bottom-color: #2A3A4A; }
+  .section-title { color: #F1F5F9; }
+  .license-item, .credit-row { background: #1A2535; }
+  .license-name { color: #CBD5E1; }
+  .sig-text { color: #334155; }
+}

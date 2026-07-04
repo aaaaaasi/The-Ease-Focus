@@ -1,0 +1,20 @@
+<!--miniprogram/components/medal-modal/medal-modal.wxml-->
+<view class="mask" wx:if="{{show}}" bindtap="close">
+  <view class="modal-content" catchtap="preventDefault">
+    <view class="glow-bg" style="background: {{medal.color}}1A"></view>
+    
+    <view class="icon-circle" style="background: {{medal.color}}1A">
+      <image class="medal-icon" src="{{medal.unlocked ? medal.iconEarned : medal.icon}}" mode="aspectFit" style="width: 100rpx; height: 100rpx;"></image>
+    </view>
+    
+    <text class="medal-name">{{medal.name}}</text>
+    <text class="medal-desc">{{medal.desc}}</text>
+    
+    <view class="condition-box">
+      <text class="condition-label">{{translations.unlockCondition}}</text>
+      <text class="condition-text">{{medal.condition}}</text>
+    </view>
+    
+    <button class="btn-confirm" bindtap="close" style="background: {{medal.color}}">{{translations.gotIt}}</button>
+  </view>
+</view>

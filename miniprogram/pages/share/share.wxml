@@ -1,0 +1,83 @@
+<!--miniprogram/pages/share/share.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- 画布区域 -->
+  <view class="canvas-wrapper">
+    <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+  </view>
+  
+  <!-- 模板选择器 -->
+  <view class="template-selector">
+    <view class="section-title">{{translations.selectStyle}}</view>
+    <scroll-view scroll-x class="template-list">
+      <view 
+        wx:for="{{templates}}" 
+        wx:key="id"
+        class="template-item {{currentTemplate === item.id ? 'active' : ''}}"
+        hover-class="template-item-hover"
+        hover-stay-time="100"
+        bindtap="selectTemplate"
+        data-id="{{item.id}}"
+        style="{{currentTemplate === item.id ? 'border-color: ' + themeColor + '; background: ' + themeColor + '15' : ''}}"
+      >
+        <image class="template-icon" src="{{item.icon}}" mode="aspectFit" style="width: 48rpx; height: 48rpx; margin-bottom: 8rpx;"></image>
+        <text class="template-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 数据开关（仅数据卡模板显示） -->
+  <view class="options-panel" wx:if="{{currentTemplate === 'data'}}">
+    <view class="section-title">{{translations.showContent}}</view>
+    <view class="options-grid">
+      <view 
+        class="option-chip {{showOptions.taskName ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="taskName"
+        style="{{showOptions.taskName ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.taskName}}</view>
+      <view 
+        class="option-chip {{showOptions.pauseCount ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="pauseCount"
+        style="{{showOptions.pauseCount ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.pauseCount}}</view>
+      <view 
+        class="option-chip {{showOptions.backgroundCount ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="backgroundCount"
+        style="{{showOptions.backgroundCount ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.backgroundCount}}</view>
+      <view 
+        class="option-chip {{showOptions.quality ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="quality"
+        style="{{showOptions.quality ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.quality}}</view>
+      <view 
+        class="option-chip {{showOptions.date ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="date"
+        style="{{showOptions.date ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.date}}</view>
+      <view 
+        class="option-chip {{showOptions.userInfo ? 'active' : ''}}"
+        bindtap="toggleOption"
+        data-key="userInfo"
+        style="{{showOptions.userInfo ? 'background: ' + themeColor + '20; border-color: ' + themeColor + '; color: ' + themeColor : ''}}"
+      >{{translations.userInfo}}</view>
+    </view>
+  </view>
+  
+  <!-- 金句模板刷新按钮 -->
+  <view class="quote-refresh" hover-class="quote-refresh-hover" hover-stay-time="100" wx:if="{{currentTemplate === 'quote'}}" bindtap="refreshQuote">
+    <text class="refresh-icon">🔄</text>
+    <text class="refresh-text">{{translations.changeQuote}}</text>
+  </view>
+  
+  <!-- 底部操作 -->
+  <view class="footer-actions">
+    <button class="btn-save" bindtap="saveImage" style="background: {{themeColor}}">
+      {{translations.saveToAlbum}}
+    </button>
+  </view>
+</view>

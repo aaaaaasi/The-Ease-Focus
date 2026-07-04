@@ -1,0 +1,41 @@
+/* miniprogram/pages/medal-wall/medal-wall.wxss */
+.container { min-height: 100vh; background: linear-gradient(180deg, #E8FFF0 0%, #FFFFFF 50%); padding: 32rpx; }
+
+/* 头部 */
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48rpx; }
+.user-row { display: flex; align-items: center; gap: 16rpx; }
+.avatar { width: 80rpx; height: 80rpx; border-radius: 50%; background: #fff; }
+.avatar-default { width: 80rpx; height: 80rpx; border-radius: 50%; background: #E2E8F0; }
+.user-text { display: flex; flex-direction: column; }
+.nickname { font-size: 32rpx; font-weight: 600; }
+.title-badge { font-size: 22rpx; color: var(--text-sub); }
+.brand { display: flex; align-items: center; gap: 8rpx; }
+.brand-dot { width: 12rpx; height: 12rpx; border-radius: 50%; }
+.brand text { font-size: 24rpx; font-weight: 600; letter-spacing: 2rpx; color: var(--text-sub); }
+
+/* 勋章墙主体 */
+.wall-content { text-align: center; padding: 48rpx 0; }
+.wall-title { font-size: 64rpx; font-weight: 700; display: block; margin-bottom: 16rpx; }
+.wall-count { font-size: 28rpx; color: var(--primary-color); display: block; margin-bottom: 48rpx; }
+.medal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24rpx; margin-bottom: 48rpx; }
+.medal-card { background: #fff; border-radius: 24rpx; padding: 40rpx 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04); }
+.medal-icon-wrap { width: 120rpx; height: 120rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16rpx; }
+.medal-icon { width: 80rpx; height: 80rpx; }
+.medal-name { font-size: 28rpx; font-weight: 600; }
+.slogan { font-size: 26rpx; color: var(--text-sub); }
+
+/* 底部按钮 */
+.footer { display: flex; gap: 24rpx; padding: 32rpx 0 64rpx; }
+.btn-share, .btn-save { flex: 1; height: 100rpx; border-radius: 50rpx; display: flex; align-items: center; justify-content: center; font-size: 30rpx; font-weight: 600; }
+.btn-share { color: #fff; }
+.btn-save { background: #fff; color: var(--text-main); border: 2rpx solid #E2E8F0; }
+
+.hidden-canvas { position: fixed; left: -9999px; width: 750rpx; height: 1200rpx; }
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    .container { background: linear-gradient(180deg, #0D1A10 0%, #0D0D0D 50%); }
+    .avatar { background: #1A1A1A; }
+    .medal-card { background: #1A1A1A; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.3); }
+    .btn-save { background: #1A1A1A; color: var(--text-main); border-color: #1E293B; }
+}

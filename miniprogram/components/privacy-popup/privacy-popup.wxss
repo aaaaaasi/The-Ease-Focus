@@ -1,0 +1,68 @@
+/* components/privacy-popup/privacy-popup.wxss */
+.privacy-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-dialog {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.privacy-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.privacy-content {
+  font-size: 28rpx;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 48rpx;
+  text-align: justify;
+}
+
+.privacy-link {
+  color: #13EC5B;
+  display: inline;
+}
+
+.privacy-btns {
+  display: flex;
+  gap: 24rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.btn-refuse {
+  background: #f5f5f5;
+  color: #475569;
+}
+
+.btn-agree {
+  background: #13EC5B;
+  color: #0D1B12;
+}

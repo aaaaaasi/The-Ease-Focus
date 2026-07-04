@@ -1,0 +1,162 @@
+/* miniprogram/pages/changelog/changelog.wxss */
+.container {
+  background: #F8FAFC;
+  min-height: 100vh;
+}
+
+.scroll-body {
+  height: 100vh;
+  padding: 32rpx 0 80rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 版本块 ===== */
+.version-block {
+  margin: 0 32rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 40rpx 36rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.version-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.version-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.version-number {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #1E293B;
+  letter-spacing: -0.5rpx;
+}
+
+.version-label {
+  border-radius: 20rpx;
+  border: 1.5rpx solid transparent;
+  padding: 4rpx 16rpx;
+}
+
+.version-label text {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.current-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+}
+
+.version-date {
+  font-size: 24rpx;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+/* ===== 更改列表 ===== */
+.change-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.change-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+}
+
+.change-badge {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.change-badge text {
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+/* 新功能：绿 */
+.change-badge--new {
+  background: #DCFCE7;
+}
+.change-badge--new text {
+  color: #16A34A;
+}
+
+/* 优化：蓝 */
+.change-badge--improve {
+  background: #DBEAFE;
+}
+.change-badge--improve text {
+  color: #2563EB;
+}
+
+/* 修复：橙 */
+.change-badge--fix {
+  background: #FEF3C7;
+}
+.change-badge--fix text {
+  color: #D97706;
+}
+
+.change-text {
+  font-size: 26rpx;
+  color: #475569;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* ===== 版本间分隔 ===== */
+.version-divider {
+  height: 20rpx;
+}
+
+/* ===== 底部签名 ===== */
+.footer-note {
+  text-align: center;
+  padding: 40rpx 0 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.footer-by {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 1rpx;
+}
+
+.footer-thanks {
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+/* ===== 暗黑模式 ===== */
+@media (prefers-color-scheme: dark) {
+  .container { background: #0F172A; }
+  .version-block { background: #1E293B; box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.2); }
+  .version-number { color: #F1F5F9; }
+  .version-date { color: #64748B; }
+  .change-text { color: #94A3B8; }
+  .change-badge--new { background: rgba(22,163,74,0.15); }
+  .change-badge--improve { background: rgba(37,99,235,0.15); }
+  .change-badge--fix { background: rgba(217,119,6,0.15); }
+}

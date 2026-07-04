@@ -1,0 +1,367 @@
+/* miniprogram/pages/profile/profile.wxss */
+/* 引入全局体验模式样式 */
+@import '../../common/experience-mode.wxss';
+
+.container { 
+    padding: 40rpx 32rpx 180rpx; /* Increased bottom padding for TabBar (approx 160rpx-180rpx) */
+    align-items: stretch; 
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: background 0.3s ease;
+}
+
+/* 极致模式容器背景 - 补充缺失的背景，解决"暗"及对比度低的问题 */
+.container.extreme-mode {
+    background: linear-gradient(135deg, 
+        #0A0F1C 0%, 
+        #1A1F2E 30%, 
+        #2A2F40 70%, 
+        #1E293B 100%) !important;
+}
+
+.container.balanced-mode {
+    background: #F8FAFC !important;
+}
+
+/* 用户卡片 - 支持体验模式 */
+.user-card { 
+    background: var(--card-bg); 
+    border-radius: var(--card-radius); 
+    padding: 48rpx; 
+    display: flex; 
+    align-items: center; 
+    box-shadow: var(--card-shadow); 
+    margin-bottom: 32rpx;
+    transition: all 0.3s ease;
+}
+
+/* 极致模式用户卡片 */
+.user-card.extreme-mode {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 2rpx solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(40rpx) !important;
+    box-shadow: 
+        0 12rpx 48rpx rgba(0, 0, 0, 0.5),
+        0 4rpx 16rpx rgba(0, 0, 0, 0.3),
+        inset 0 0 40rpx rgba(19, 236, 91, 0.05);
+}
+
+.extreme-mode .nickname-input,
+.extreme-mode .user-stats,
+.extreme-mode .login-hint,
+.extreme-mode .stat-label,
+.extreme-mode .section-title,
+.extreme-mode .menu-name,
+.extreme-mode .setting-name {
+    color: #FFFFFF !important;
+    text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+}
+
+.extreme-mode .user-stats,
+.extreme-mode .login-hint,
+.extreme-mode .stat-label,
+.extreme-mode .section-title {
+    opacity: 0.8;
+}
+
+.avatar-btn {
+    width: 120rpx !important;
+    height: 120rpx !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    position: relative;
+    overflow: visible;
+}
+.avatar-btn::after { display: none; }
+
+.avatar { 
+    width: 120rpx; 
+    height: 120rpx; 
+    border-radius: 50%;
+    background: #E2E8F0;
+}
+.avatar-placeholder {
+    width: 120rpx; 
+    height: 120rpx; 
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48rpx;
+}
+.edit-badge {
+    position: absolute;
+    bottom: 0;
+    right: -10rpx;
+    width: 40rpx;
+    height: 40rpx;
+    background: #FFFFFF;
+    color: #000000; /* 确保深色背景下的对比度 */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24rpx;
+    box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.user-info { 
+    margin-left: 32rpx; 
+    display: flex; 
+    flex-direction: column;
+    flex: 1;
+}
+.nickname-input { 
+    font-size: 36rpx; 
+    font-weight: 600; 
+    color: var(--text-main);
+    height: 50rpx;
+    min-height: 50rpx;
+}
+.user-stats { 
+    font-size: 24rpx; 
+    color: var(--text-contrast-sub, var(--text-sub)); 
+    margin-top: 8rpx; 
+}
+.login-hint {
+    font-size: 28rpx;
+    color: var(--text-contrast-sub, var(--text-sub));
+    margin-bottom: 16rpx;
+}
+.btn-login {
+    padding: 16rpx 32rpx;
+    border-radius: 32rpx;
+    color: #FFFFFF;
+    font-size: 28rpx;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-login::after { display: none; }
+
+/* 统计卡片 - 支持体验模式 */
+.stats-card {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 32rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 32rpx;
+    transition: all 0.3s ease;
+}
+
+.stats-card.extreme-mode {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 2rpx solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(40rpx) !important;
+    box-shadow: 
+        0 8rpx 32rpx rgba(0, 0, 0, 0.4),
+        inset 0 0 30rpx rgba(19, 236, 91, 0.03);
+}
+
+.extreme-mode .stat-value {
+    color: var(--primary-color) !important;
+    text-shadow: 0 0 20rpx rgba(19, 236, 91, 0.3);
+}
+
+.stat-divider {
+    width: 2rpx;
+    height: 60rpx;
+    background: #E2E8F0;
+}
+
+.extreme-mode .stat-divider {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+.stat-value {
+    font-size: 48rpx;
+    font-weight: 700;
+}
+.stat-label {
+    font-size: 24rpx;
+    color: var(--text-contrast-sub, var(--text-sub));
+    margin-top: 8rpx;
+}
+
+/* 功能菜单 - 支持体验模式 */
+.menu-section, .settings-section {
+    margin-bottom: 32rpx;
+}
+.section-title { 
+    font-size: 26rpx; 
+    font-weight: 600; 
+    color: var(--text-contrast-sub, var(--text-sub));
+    margin-bottom: 16rpx;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+}
+.menu-list {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-list.extreme-mode {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 2rpx solid rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(40rpx) !important;
+}
+
+.extreme-mode .menu-item {
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.extreme-mode .menu-arrow {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32rpx;
+    border-bottom: 1rpx solid #F1F5F9;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item-hover { background: #F8FAFC; }
+
+.btn-reset {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 32rpx !important;
+    margin: 0 !important;
+    line-height: normal !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-weight: normal !important;
+    text-align: left !important;
+}
+.btn-reset::after { display: none; }
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+}
+.menu-icon {
+    width: 48rpx;
+    height: 48rpx;
+    /* font-size: 40rpx; */
+}
+.menu-name {
+    font-size: 30rpx;
+    color: var(--text-main);
+}
+.menu-arrow {
+    font-size: 36rpx;
+    color: var(--text-contrast-sub, #CBD5E1);
+}
+
+/* 设置列表 - 支持体验模式 */
+.setting-list { 
+    background: var(--card-bg); 
+    border-radius: var(--card-radius); 
+    box-shadow: var(--card-shadow); 
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.setting-list.extreme-mode {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 2rpx solid rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(40rpx) !important;
+}
+
+.extreme-mode .setting-item {
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.setting-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 24rpx 32rpx;
+    border-bottom: 1rpx solid #F1F5F9; 
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-left {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+}
+.setting-icon {
+    width: 44rpx;
+    height: 44rpx;
+    /* font-size: 36rpx; */
+}
+.setting-name {
+    font-size: 30rpx;
+    color: var(--text-main);
+}
+
+/* 退出登录 */
+.logout-section {
+    margin-top: 32rpx;
+}
+.btn-logout {
+    background: transparent !important;
+    color: var(--text-contrast-sub, #64748B) !important;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-bottom: 16rpx;
+}
+.btn-logout::after { display: none; }
+
+.btn-delete-account {
+    background: transparent !important;
+    color: #EF4444 !important;
+    font-size: 28rpx;
+    font-weight: 500;
+}
+.btn-delete-account::after { display: none; }
+
+/* 版本信息 */
+.version-info {
+    text-align: center;
+    padding: 48rpx 0;
+    margin-bottom: 20rpx; /* Extra margin to be safe */
+    color: var(--text-contrast-sub, #94A3B8);
+    font-size: 24rpx;
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    /* balanced-mode 的 #F8FAFC !important 会在深色模式下覆盖 CSS 变量，必须显式还原 */
+    .container.balanced-mode {
+        background: var(--bg-color, #0F172A) !important;
+    }
+    .menu-item-hover { background: rgba(255, 255, 255, 0.05); }
+    .stat-divider { background: #2A2A2A; }
+    .stat-label, .user-stats, .login-hint, .section-title {
+        color: rgba(255, 255, 255, 0.6) !important; /* Significantly brighter */
+    }
+    .version-info {
+        color: rgba(255, 255, 255, 0.6); 
+    }
+    .version-info .credits text {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+}

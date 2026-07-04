@@ -1,0 +1,18 @@
+<!-- miniprogram/pages/setup/setup.wxml -->
+<view class="placeholder">
+  <view class="content-box">
+    <text class="beta-tag">STABLE PUBLIC BETA</text>
+    <text class="title">稳定公测版</text>
+    <view class="divider"></view>
+    <text class="desc">开发重心正在深度优化与调整</text>
+    <text class="sub-desc">更多全新赋能模块敬请期待</text>
+    <view class="loading-dots">
+      <view class="dot"></view>
+      <view class="dot"></view>
+      <view class="dot"></view>
+    </view>
+  </view>
+  <view class="footer">
+    <text>Ease Focus · by UWNE</text>
+  </view>
+</view>

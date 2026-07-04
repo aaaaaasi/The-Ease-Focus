@@ -1,0 +1,252 @@
+<!--miniprogram/pages/focus/focus.wxml-->
+<view class="container exp-{{experienceMode}} {{mode === 'hidden' ? (hiddenDarkMode ? 'mode-hidden-dark' : 'mode-hidden-light') : ''}} {{isPaused ? 'paused-state' : ''}}" style="--primary-color: {{themeColor}}">
+  
+  <!-- 顶部状态栏 -->
+  <view class="focus-header" style="padding-top: max(40rpx, env(safe-area-inset-top));" wx:if="{{uiShowHeader}}">
+    <view class="header-content">
+        <text class="task-subtitle">{{translations.sessionTitle}}</text>
+        <text class="task-name">{{isBreak ? translations.breakTime : (taskName || translations.running)}}</text>
+    </view>
+  </view>
+  <!-- 无标题时占位，保持布局稳定 -->
+  <view wx:else style="height: 120rpx;"></view>
+
+  <!-- 中部区域：根据模式区分 -->
+  
+  <!-- 1. 隐藏模式 UI -->
+  <block wx:if="{{mode === 'hidden'}}">
+      <view class="hidden-mode-content">
+          <text class="zen-text">{{translations.running}}<text class="zen-dots">......</text></text>
+      </view>
+  </block>
+
+  <!-- 2. 倒计时/番茄钟/正计时 UI -->
+  <block wx:else>
+      <view class="timer-main" bindtap="toggleControls" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+        <view class="ring-container">
+          <!-- 进度环（自由模式可隐藏）-->
+          <canvas wx:if="{{uiShowRing}}" type="2d" id="focusRing" class="focus-ring" hidden="{{isPaused || showStopModal || showWhiteNoiseModal || showBackgroundModal}}"></canvas>
+          
+          <!-- 中心时间显示 -->
+          <view class="timer-content">
+            <text wx:if="{{uiShowTime}}" class="timer-text {{mode === 'pomodoro' ? 'pomodoro-text' : ''}}">{{displayTime}}</text>
+            <text wx:else class="timer-text-hidden">♦</text>
+            
+            <!-- 状态指示 -->
+            <view wx:if="{{uiShowStatus}}" class="status-indicator">
+                <view class="status-dot-pulse" style="background: {{themeColor}}"></view>
+                <text class="status-text">{{isPaused ? translations.paused : (isBreak ? translations.onBreak : translations.focusing)}}</text>
+            </view>
+
+            <view class="timer-label" wx:if="{{pauseDuration !== '00:00'}}">{{translations.pauseDuration}} {{pauseDuration}}</view>
+            <view class="timer-label" wx:elif="{{mode === 'pomodoro'}}">
+              {{isBreak ? translations.onBreak : translations.session.replace('{session}', currentSession)}}
+            </view>
+          </view>
+        </view>
+        
+        <!-- 极致模式：双击提示 -->
+        <view wx:if="{{experienceMode === 'extreme' && !hasShownDoubleTapHint}}" class="double-tap-hint">{{translations.extremeModeHint}}</view>
+      </view>
+
+      <!-- Lap 记录区域（自由模式可隐藏，极致模式双击呼出）-->
+      <view class="lap-container {{experienceMode === 'extreme' && showExtremeLap ? 'show-lap' : ''}}" wx:if="{{(experienceMode === 'extreme' ? showExtremeLap : uiShowLap) && !isBreak && mode !== 'hidden'}}">
+        <scroll-view class="lap-list" scroll-y="true" scroll-into-view="lap-{{lapRecords.length - 1}}">
+          <view class="lap-item" wx:for="{{lapRecords}}" wx:key="index" bindtap="onEditLap" data-index="{{index}}" id="lap-{{index}}" hover-class="lap-item-hover" hover-stay-time="100">
+            <text class="lap-index">#{{index + 1}}</text>
+            <text class="lap-time">{{item.timeLabel}}</text>
+            <text class="lap-note">{{item.note || translations.addNote}}</text>
+          </view>
+        </scroll-view>
+        <button class="btn-lap" bindtap="onRecordLap" style="color: {{themeColor}}; border: 2rpx solid {{themeColor}};" hover-class="btn-lap-hover" hover-stay-time="100">
+          {{translations.lap}}
+        </button>
+      </view>
+
+  </block>
+
+  <!-- 备注修改弹窗 -->
+  <view class="lap-modal" wx:if="{{showLapModal}}">
+    <view class="lap-modal-content">
+      <view class="lap-modal-title">{{translations.addNote}}</view>
+      <input class="lap-input" value="{{currentLapEdit.note}}" bindinput="onEditLapInput" placeholder="{{translations.notePlaceholder}}" focus="{{showLapModal}}" cursor-spacing="20" />
+      <view class="lap-modal-btns">
+        <button class="lap-btn-cancel" bindtap="cancelEditLap">{{translations.commonCancel}}</button>
+        <button class="lap-btn-confirm" bindtap="confirmEditLap" style="background: {{themeColor}};">{{translations.commonConfirm}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 白噪音FAB：位于footer上方，视觉内嵌 -->
+  <view class="wn-fab-wrapper" wx:if="{{uiShowAudio && mode !== 'hidden' && !isPaused && !showStopModal}}">
+    <view class="wn-fab-inner" bindtap="toggleWhiteNoiseModal" role="button" aria-label="{{translations.whiteNoise}}" hover-class="wn-fab-hover" hover-stay-time="100">
+      <block wx:if="{{currentWhiteNoise}}">
+          <view class="equalizer">
+              <view class="bar" style="background-color: {{themeColor}}"></view>
+              <view class="bar" style="background-color: {{themeColor}}"></view>
+              <view class="bar" style="background-color: {{themeColor}}"></view>
+              <view class="bar" style="background-color: {{themeColor}}"></view>
+              <view class="bar" style="background-color: {{themeColor}}"></view>
+          </view>
+      </block>
+      <block wx:else>
+          <image src="../../image/white_noise.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"></image>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部控制按钮 -->
+  <view class="focus-footer {{mode === 'hidden' ? 'footer-hidden' : ''}}">
+    <!-- 暂停状态：显示继续和放弃 -->
+    <block wx:if="{{isPaused}}">
+      <view class="btn-group">
+          <view class="btn-circle btn-cancel" hover-class="btn-circle-hover" hover-stay-time="100" bindtap="showGiveUpModal">
+            <image class="btn-img" src="/image/focus_giveup.png" mode="aspectFit" style="width: 140rpx; height: 140rpx;" hover-class="btn-img-hover" hover-stay-time="100"></image>
+            <text class="btn-label">{{translations.giveUp}}</text>
+          </view>
+
+          <view class="btn-circle btn-resume" hover-class="btn-circle-hover" hover-stay-time="100" bindtap="resumeTimer">
+             <!-- 继续没有单独图标，使用原逻辑或 color circle -->
+            <view class="icon-circle icon-circle-lg" style="background: {{themeColor}}">
+              <view class="icon-play" style="background: #FFFFFF"></view>
+            </view>
+            <text class="btn-label" style="color: {{themeColor}}">{{translations.resume}}</text>
+          </view>
+      </view>
+    </block>
+
+    <!-- 运行状态：显示暂停和结束 -->
+    <block wx:else>
+      <view class="btn-group">
+          <view class="btn-circle btn-pause" hover-class="btn-circle-hover" hover-stay-time="100" bindtap="pauseTimer">
+            <view class="icon-circle icon-circle-lg {{mode === 'hidden' ? 'ghost-btn' : ''}}" style="background: {{mode === 'hidden' ? 'transparent' : themeColor + '1A'}}">
+              <view class="icon-pause" style="background: {{mode === 'hidden' ? (hiddenDarkMode ? '#FFF' : '#000') : themeColor}}"></view>
+            </view>
+            <text class="btn-label" wx:if="{{mode !== 'hidden'}}">{{translations.pause}}</text>
+          </view>
+          
+          <view class="btn-circle btn-stop" hover-class="btn-circle-hover" hover-stay-time="100" bindlongpress="handleLongPressStop" bindtap="handleShortPressStop">
+             <!-- Issue 1: Revert to original stop icon -->
+             <image class="btn-img {{mode === 'hidden' ? 'ghost-btn' : ''}}" src="/image/stop.png" mode="aspectFit" style="width: 140rpx; height: 140rpx;" hover-class="btn-img-hover" hover-stay-time="100"></image>
+            <text class="btn-label" wx:if="{{mode !== 'hidden'}}">{{translations.longPressToStop}}</text>
+          </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 暂停界面 (Issue 4: 独立屏幕) -->
+  <view class="pause-overlay" wx:if="{{isPaused}}">
+      <view class="pause-content">
+          <view class="pause-icon-circle">
+              <!-- 使用暂停图标 or wn_paused.png -->
+              <image src="../../image/focus_giveup.png" mode="aspectFit" style="width: 120rpx; height: 120rpx; opacity: 1;"></image>
+          </view>
+          <text class="pause-title">{{translations.paused}}</text>
+          <text class="pause-subtitle">{{translations.takeBreak}}</text>
+          
+          <view class="pause-timer-box">
+              <!-- Issue 6: Fix variable name to pauseDuration -->
+              <text class="pause-time-val">{{pauseDuration || '00:00'}}</text>
+              <text class="pause-time-label">{{translations.pauseDuration}}</text>
+          </view>
+
+          <view class="pause-btn-resume" bindtap="resumeTimer" style="background: {{themeColor}}">
+              <view class="icon-play-white"></view>
+              <text>{{translations.resume}}</text>
+          </view>
+          
+          <view class="pause-btn-stop" bindtap="showGiveUpModal">
+              <text>{{translations.giveUp}}</text>
+          </view>
+      </view>
+  </view>
+
+  <!-- 放弃确认全屏页面 (Issue: User requested dedicated give up page) -->
+  <view class="give-up-overlay" wx:if="{{showStopModal}}" style="z-index: 2000;">
+      <view class="give-up-content">
+          <!-- 顶部大图标 -->
+          <view class="give-up-icon-container">
+               <!-- 使用用户指定的放弃图标，且放大 1.5 倍 (120 * 1.5 = 180rpx) -->
+              <image src="../../image/focus_giveup.png" mode="aspectFit" style="width: 180rpx; height: 180rpx;"></image>
+          </view>
+          
+          <view class="give-up-text-group">
+            <text class="give-up-title">{{translations.reallyGiveUp}}</text>
+            <text class="give-up-desc">{{translations.giveUpDesc}}</text>
+          </view>
+      </view>
+
+      <view class="give-up-footer">
+          <!-- 坚持一下 (Primary Action) -->
+          <button class="btn-persist" bindtap="hideStopModal" hover-class="btn-hover">
+            {{translations.persist}}
+          </button>
+          
+          <!-- 残忍放弃 (Secondary Action) -->
+          <view class="btn-give-up" hover-class="btn-give-up-hover" hover-stay-time="100" bindtap="stopTimer">
+            <text>{{translations.cruelGiveUp}}</text>
+          </view>
+          
+          <view class="give-up-hint">
+            <text>{{translations.keepGoingHint}}</text>
+          </view>
+      </view>
+  </view>
+
+  <!-- 切后台提醒弹窗 -->
+  <view class="modal" wx:if="{{showBackgroundModal}}" style="z-index: 2000;">
+    <view class="modal-content">
+      <text class="modal-title">{{translations.backgroundAway}}</text>
+      <text class="modal-desc">{{backgroundAwayText}}</text>
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" style="flex: 1; background: {{themeColor}} !important; color: #fff !important;" bindtap="dismissBackgroundModal">{{translations.continueFocus}}</button>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 白噪音选择弹窗 -->
+  <view class="wn-modal-mask" wx:if="{{showWhiteNoiseModal}}" bindtap="toggleWhiteNoiseModal" style="z-index: 2000;">
+      <view class="wn-sheet" catchtap="noop">
+          <view class="wn-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx;">
+              <view class="wn-title" style="margin: 0;">{{translations.whiteNoise}}</view>
+              <view class="wn-close" bindtap="toggleWhiteNoiseModal" style="padding: 10rpx; color: var(--text-tertiary, #64748B); font-size: 40rpx;" role="button" aria-label="{{translations.commonClose}}">×</view>
+          </view>
+          <view class="wn-subtitle">{{translations.clickToStop}}</view>
+          <view class="wn-grid">
+              <view wx:for="{{whiteNoises}}" wx:key="id" 
+                    class="wn-item {{currentWhiteNoise === item.id ? 'active' : ''}}"
+                    hover-class="wn-item-hover" hover-stay-time="100"
+                    bindtap="selectWhiteNoise" data-id="{{item.id}}"
+                    style="{{currentWhiteNoise === item.id ? 'border-color:' + themeColor + '; background:' + themeColor + '1A' : ''}}">
+                  
+                  <view class="wn-icon-box">
+                      <image class="wn-icon-img" src="{{currentWhiteNoise === item.id ? item.activeIcon : item.icon}}" mode="aspectFit"></image>
+                      <!-- 推荐角标 -->
+                      <image wx:if="{{item.recommended}}" class="wn-badge" src="/image/wn_recommend_badge.png" mode="aspectFit"></image>
+                  </view>
+                  
+                  <text class="wn-name">{{item.name}}</text>
+                  <text class="wn-playing" wx:if="{{currentWhiteNoise === item.id}}">{{translations.playing}}</text>
+              </view>
+          </view>
+      </view>
+  </view>
+
+  <!-- 防挫败：专注为 0 时的底部鼓励面板 -->
+  <view wx:if="{{showEncourageSheet}}" class="encourage-mask" catchtap="noop">
+    <view class="encourage-sheet" catchtap="noop">
+      <view class="encourage-handle"></view>
+      <text class="encourage-copy">{{encourageSheetText}}</text>
+      <view class="encourage-actions">
+        <view class="encourage-continue" bindtap="continueFromEncourageSheet" style="border-color: {{themeColor}}; color: {{themeColor}}">
+          <text>{{translations.continueFocus}}</text>
+        </view>
+        <view class="encourage-dismiss" bindtap="dismissEncourageSheet">
+          <text class="encourage-dismiss-text">{{translations.dismissSheet}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

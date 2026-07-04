@@ -1,0 +1,291 @@
+/* miniprogram/pages/config/config.wxss */
+.container { 
+    padding: 32rpx; 
+    align-items: stretch; /* Stretch children width */
+    padding-bottom: 200rpx; /* Space for footer */
+    background: var(--bg-color);
+    min-height: 100vh;
+}
+
+.section-title { 
+    font-size: 30rpx; 
+    font-weight: 600; 
+    margin: 48rpx 0 24rpx; 
+    color: var(--text-sub); 
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+}
+
+/* Task Section */
+.task-row {
+    display: flex;
+    gap: 24rpx;
+    align-items: center;
+}
+.input-wrapper {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: 24rpx;
+    padding: 32rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);
+}
+.task-input {
+    width: 100%;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 32rpx;
+    color: var(--text-main);
+    padding: 0 10rpx;
+}
+.btn-random {
+    background: var(--card-bg);
+    border-radius: 24rpx;
+    padding: 32rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8rpx;
+    min-width: 140rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);
+}
+.random-icon {
+    font-size: 32rpx;
+    margin-bottom: 4rpx;
+}
+.mode-icon {
+    font-size: 40rpx;
+    color: #64748B;
+}
+.mode-name {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: var(--text-main);
+}
+/* CSS Reverted to approximate original state for images */
+.random-icon {
+    width: 40rpx;
+    height: 40rpx;
+    margin-bottom: 4rpx;
+}
+.random-text {
+    font-size: 22rpx;
+    font-weight: 500;
+}
+
+/* Mode Section */
+.mode-list-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+}
+.mode-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32rpx;
+    background: #fff;
+    border-radius: 20rpx;
+    border: 2rpx solid transparent;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+    transition: all 0.2s;
+}
+.mode-card-hover { transform: scale(0.99); }
+.mode-left { display: flex; align-items: center; gap: 24rpx; }
+.mode-icon-box {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: #F1F5F9; /* Revert to gray initially, inline style handles override? User asked for white. I will stick to white if user asked. But user said 'revert'. Original was gray. */
+    /* Let's keep it simple: #FFFFFF as requested before, but clean CSS */
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mode-icon {
+    width: 40rpx;
+    height: 40rpx;
+}
+.radio-circle.checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.check-icon {
+    color: #FFFFFF;
+    font-size: 28rpx;
+    font-weight: bold;
+}
+
+/* Duration Section */
+.duration-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24rpx; 
+    width: 100%; 
+}
+.duration-item { 
+    background: var(--card-bg); 
+    border-radius: 24rpx; 
+    height: 120rpx; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    border: 4rpx solid transparent; 
+    transition: all 0.2s; 
+}
+.duration-item.active { 
+    border-color: var(--primary-color); 
+    background: var(--primary-color); 
+    color: #FFFFFF; 
+    box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.15);
+    transform: scale(1.02);
+}
+.duration-item text:first-child {
+    font-size: 40rpx;
+    font-weight: 600;
+}
+.duration-item .unit { 
+    font-size: 24rpx; 
+    opacity: 0.6; 
+    margin-top: 4rpx;
+    color: var(--text-sub);
+}
+.duration-item.active .unit {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.custom-slider-box {
+    margin-top: 40rpx;
+    background: var(--card-bg);
+    border-radius: 24rpx;
+    padding: 32rpx;
+    display: flex;
+    flex-direction: column;
+    /* height: 400rpx; Let content define height */
+}
+.slider-label {
+    font-size: 28rpx;
+    color: var(--text-sub);
+    font-weight: 500;
+    margin-bottom: 16rpx;
+    display: block;
+    text-align: center;
+}
+picker-view-column view {
+    font-size: 32rpx;
+    font-weight: 500;
+}
+
+/* Footer */
+.footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 32rpx 48rpx 64rpx; /* Safe area bottom */
+    background: linear-gradient(to top, var(--bg-color) 80%, transparent);
+    z-index: 100;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+.btn-start {
+    width: 100% !important;
+    height: 112rpx;
+    border-radius: 56rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #FFFFFF;
+    transition: transform 0.1s;
+}
+.btn-start-hover {
+    transform: scale(0.98);
+}
+
+/* ========== 体验模式入口 (New Entry) ========== */
+.experience-entry-box {
+    margin-top: 10rpx;
+    background: var(--card-bg, #fff);
+    border-radius: 28rpx;
+    padding: 32rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+}
+
+.entry-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.entry-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+}
+
+.entry-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--text-main, #1e293b);
+}
+
+.entry-status {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.status-tag {
+    font-size: 20rpx;
+    padding: 4rpx 16rpx;
+    border-radius: 10rpx;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-font {
+    font-size: 24rpx;
+    color: var(--text-sub, #64748b);
+    font-weight: 500;
+}
+
+.entry-right {
+    font-size: 26rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.entry-hover {
+    transform: scale(0.985);
+    background: rgba(0, 0, 0, 0.01);
+}
+
+/* Radio circle (shared by exp-mode-card and mode-card) */
+.radio-circle {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 50%;
+    border: 2rpx solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+/* 深色模式下修复白色背景消失问题 */
+@media (prefers-color-scheme: dark) {
+    .mode-icon-box.active-icon {
+        background: rgba(255, 255, 255, 0.95) !important;
+        box-shadow: inset 0 0 0 4rpx var(--primary-color) !important;
+    }
+}
+
+@import 'config-wxa-auto-dark.wxss';

@@ -1,0 +1,69 @@
+<!--miniprogram/pages/report/report.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-label">{{translations.headerLabel}}</text>
+    <view class="date-range">
+      <text class="date-text">{{weekStart}} - {{weekEnd}}</text>
+      <view class="user-info" wx:if="{{userInfo}}">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}"></image>
+        <text class="emoji-avatar" wx:else>😊</text>
+        <text class="nickname">{{userInfo.nickName}}</text>
+      </view>
+    </view>
+    <text class="title">{{weekTitle}}</text>
+    <text class="summary">{{translations.summary}} <text class="highlight">{{weeklyHours}}</text> {{translations.hours}}。{{comparisonText}}</text>
+  </view>
+
+  <!-- 每日统计图表 -->
+  <view class="chart-section">
+    <text class="section-label">{{translations.dailyFocusDuration}}</text>
+    <view class="chart-info">
+      <text class="chart-total">{{weeklyHours}} h</text>
+      <view class="chart-trend {{trendUp ? 'up' : 'down'}}">
+        <text>{{trendUp ? '↗' : '↘'}} {{trendPercent}}%</text>
+      </view>
+    </view>
+    <view class="bar-chart">
+      <view wx:for="{{dailyData}}" wx:key="day" class="bar-item">
+        <view class="bar" style="height: {{item.height}}rpx; background: {{item.isMax ? themeColor : '#E2E8F0'}}"></view>
+        <text class="bar-label">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标达成情况 -->
+  <view class="goals-section">
+    <text class="section-label">{{translations.goalAchievement}}</text>
+    <view class="goals-grid">
+      <view wx:for="{{goalDays}}" wx:key="day" class="goal-item">
+        <text class="goal-day">{{item.day}}</text>
+        <view class="goal-status {{item.achieved ? 'achieved' : 'missed'}}">
+          <text>{{item.achieved ? '✓' : '✕'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 获得的成就 -->
+  <view class="achievements-section" wx:if="{{newMedals.length > 0}}">
+    <text class="section-label">{{translations.achievements}}</text>
+    <view class="medal-list">
+      <view wx:for="{{newMedals}}" wx:key="id" class="medal-item">
+        <view class="medal-icon">{{item.icon}}</view>
+        <text class="medal-name">{{item.name}}</text>
+        <text class="medal-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="footer">
+    <button class="btn-share" style="background: {{themeColor}}" bindtap="shareReport">
+      <text>📤 {{translations.shareReport}}</text>
+    </button>
+  </view>
+
+  <!-- 隐藏 Canvas 用于生成图片 -->
+  <canvas type="2d" id="reportCanvas" class="hidden-canvas"></canvas>
+</view>

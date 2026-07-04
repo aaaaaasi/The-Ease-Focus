@@ -1,0 +1,79 @@
+<!--miniprogram/pages/config/config.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- Section 1: Task -->
+  <view class="section-title">{{translations.taskSection}}</view>
+  <view class="task-row">
+    <view class="input-wrapper">
+      <input class="task-input" placeholder="{{translations.taskPlaceholder}}" bindinput="onTaskInput" value="{{taskName}}" />
+    </view>
+    <view class="btn-random" bindtap="generateRandomTask">
+      <image src="/image/random_task.png" class="random-icon" mode="aspectFit"></image>
+      <text class="random-text">{{translations.randomTask}}</text>
+    </view>
+  </view>
+
+  <!-- Section 2: Experience Mode - Quick Link (入口) -->
+  <view class="experience-entry-box" bindtap="onExperienceModeTap" hover-class="entry-hover">
+    <view class="entry-content">
+      <view class="entry-left">
+        <text class="entry-title">{{translations.experienceModeTitle}}</text>
+        <view class="entry-status">
+          <text class="status-tag" style="background: {{themeColor}}15; color: {{themeColor}}">{{selectedExperienceMode === 'extreme' ? 'Extreme' : (selectedExperienceMode === 'free' ? 'Custom' : 'Balanced')}}</text>
+          <text class="status-font">{{selectedFontName}}</text>
+        </view>
+      </view>
+      <view class="entry-right" style="color: {{themeColor}}">
+        {{translations.goConfigure}} ›
+      </view>
+    </view>
+  </view>
+
+  <!-- Section 3: Timer Mode -->
+  <view class="section-title">{{translations.timerModeSection}}</view>
+  <view class="mode-list-vertical">
+    <view wx:for="{{modes}}" wx:key="id" class="mode-card {{selectedMode === item.id ? 'active' : ''}}" hover-class="mode-card-hover" hover-stay-time="100" bindtap="selectMode" data-id="{{item.id}}" style="{{selectedMode === item.id ? 'border-color:' + themeColor : ''}}">
+      <view class="mode-left">
+        <view class="mode-icon-box {{selectedMode === item.id ? 'active-icon' : ''}}" style="{{selectedMode === item.id ? 'background:' + themeColor + '1A' : 'background: #FFFFFF'}}">
+           <image src="{{item.icon}}" class="mode-icon" mode="aspectFit"></image>
+        </view>
+        <text class="mode-name">{{item.name}}</text>
+      </view>
+      <view class="radio-circle {{selectedMode === item.id ? 'checked' : ''}}" style="{{selectedMode === item.id ? 'background:' + themeColor + '; border-color:' + themeColor : ''}}">
+          <text wx:if="{{selectedMode === item.id}}" class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Section 4: Duration (Conditional) -->
+  <block wx:if="{{selectedMode === 'standard' || selectedMode === 'hidden'}}">
+      <view class="section-title">{{translations.durationSection}}</view>
+      <view class="duration-grid">
+        <view wx:for="{{durations}}" wx:key="*this" 
+              class="duration-item {{selectedDuration === item ? 'active' : ''}}" 
+              bindtap="selectDuration" data-val="{{item}}"
+              style="{{selectedDuration === item ? 'background:' + themeColor + '; border-color:' + themeColor : ''}}">
+          <text>{{item}}</text><text class="unit">min</text>
+        </view>
+      </view>
+      <view class="custom-slider-box">
+          <text class="slider-label">{{translations.customDuration}}: {{selectedDuration}} {{translations.minutes}}</text>
+          <picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px; margin-top: 10px;" value="{{pickerValue}}" bindchange="onPickerChange">
+            <picker-view-column>
+              <view wx:for="{{hours}}" wx:key="*this" style="line-height: 50px; text-align: center; color: {{themeColor}};">{{item}} {{translations.hours}}</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view wx:for="{{minutes}}" wx:key="*this" style="line-height: 50px; text-align: center; color: {{themeColor}};">{{item}} {{translations.minutes}}</view>
+            </picker-view-column>
+          </picker-view>
+      </view>
+  </block>
+
+  <view style="height: 160rpx;"></view>
+
+  <!-- Start Button -->
+  <view class="footer-fixed">
+      <button class="btn-start" hover-class="btn-start-hover" hover-stay-time="100" bindtap="startFocus" style="background: {{themeColor}}; box-shadow: 0 8rpx 20rpx {{themeColor}}4D">
+        {{translations.startFocus}}
+      </button>
+  </view>
+</view>

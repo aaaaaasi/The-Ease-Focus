@@ -1,0 +1,90 @@
+/* miniprogram/pages/setup/setup.wxss */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #0B0D14;
+  color: #fff;
+  padding: 0 60rpx;
+}
+
+.content-box {
+  display: flex;
+  flex-direction: column;
+  items-align: center;
+  text-align: center;
+  animation: fadeIn 1s ease-out;
+}
+
+.beta-tag {
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 4rpx;
+  color: #13EC5B;
+  opacity: 0.8;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 800;
+  letter-spacing: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.divider {
+  width: 40rpx;
+  height: 4rpx;
+  background: #13EC5B;
+  margin: 0 auto 40rpx;
+}
+
+.desc {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20rpx;
+}
+
+.sub-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.6;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 12rpx;
+  justify-content: center;
+  margin-top: 60rpx;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #13EC5B;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.footer {
+  position: absolute;
+  bottom: 80rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 2rpx;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}

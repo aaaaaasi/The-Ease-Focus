@@ -1,0 +1,85 @@
+/** app.wxss **/
+
+/* 引入优化后的字体定义 */
+@import './common/fonts/fonts-optimal.wxss';
+
+page {
+  --primary-color: #13EC5B; /* 品牌绿色 */
+  --bg-color: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --text-main: #1E293B;
+  --text-sub: #64748B;
+  --text-contrast-main: #E2E8F0; /* 高对比度: 90%亮度 */
+  --text-contrast-sub: #B8C5D6; /* 高对比度: 72%亮度 */
+  --bg-contrast-dark: #0F172A; /* 深色背景: 用于极致模式 */
+  --card-radius: 32rpx;
+  --card-shadow: 0 4rpx 6rpx -1rpx rgba(0, 0, 0, 0.1), 0 2rpx 4rpx -1rpx rgba(0, 0, 0, 0.06);
+  
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-size: 28rpx;
+  line-height: 1.5;
+  
+  /* iPad/Large screen fix: ensure content doesn't stretch too much */
+  --content-max-width: 1200rpx;
+
+  /* 字体应用：优先使用自定义，兜底系统 */
+  font-family: var(--page-font, 'DejaVu Sans-EN'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  transition: font-family 0.3s ease;
+}
+
+.container {
+  height: 100%;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.card-hover {
+    transform: scale(0.98);
+}
+
+.btn-primary-hover {
+    opacity: 0.85;
+    transform: scale(0.96);
+    box-shadow: 0 4rpx 8rpx rgba(19, 236, 91, 0.15);
+}
+
+/* 全局动画关键帧 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* 交互反馈 */
+.tap-feedback {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.tap-feedback-hover {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+@import 'app-wxa-auto-dark.wxss';

@@ -1,0 +1,75 @@
+/* 
+此文件为开发者工具生成，生成时间: 2026/3/7下午9:55:50
+使用方法：
+在 config.wxss 文件末尾引入样式
+```
+@import "./config-wxa-auto-dark.wxss";
+```
+ */
+
+@media (prefers-color-scheme: dark) {
+    .mode-icon {
+        color: rgb(122, 138, 162);
+    }
+
+    .mode-card {
+        background: rgb(17, 17, 17);
+    }
+
+    .mode-icon-box {
+        background: rgb(22, 25, 28);
+        background: rgb(17, 17, 17);
+    }
+
+    .check-icon {
+        color: rgb(17, 17, 17);
+    }
+
+    .duration-item.active {
+        color: rgb(17, 17, 17);
+    }
+
+    .duration-item.active .unit {
+        color: rgba(17, 17, 17, 0.8) !important;
+    }
+
+    .btn-start {
+        color: rgb(17, 17, 17);
+    }
+
+    .edit-icon {
+        color: rgb(17, 17, 17);
+    }
+
+    .exp-mode-card {
+        background: rgb(0, 0, 0);
+    }
+
+    .exp-icon {
+        color: rgb(78, 93, 112);
+    }
+
+    .exp-name {
+        color: rgb(0, 0, 0);
+    }
+
+    .exp-desc {
+        color: rgb(0, 0, 0);
+    }
+
+    .free-panel-title {
+        color: rgb(0, 0, 0);
+    }
+
+    .free-opts {
+        background: rgb(0, 0, 0);
+    }
+
+    .free-opt-name {
+        color: rgb(0, 0, 0);
+    }
+
+    .radio-circle {
+        border: rgb(0, 0, 0);
+    }
+}

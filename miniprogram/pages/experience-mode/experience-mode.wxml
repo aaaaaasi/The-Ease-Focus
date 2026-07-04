@@ -1,0 +1,140 @@
+<!--miniprogram/pages/experience-mode/experience-mode.wxml-->
+<!-- 注意：使用系统原生导航栏，不再自定义 page-header，避免双头部叠加 -->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  
+  <scroll-view scroll-y="true" class="scroll-body" enhanced="true" show-scrollbar="false">
+    
+    <!-- 说明文字 -->
+    <view class="section-desc">
+      <text class="beta-notice">【测试版功能】</text>
+      <text>{{translations.selectMode}}</text>
+    </view>
+
+    <!-- 体验模式卡片列表 -->
+    <view class="exp-mode-list">
+      <view
+        wx:for="{{experienceModes}}"
+        wx:key="id"
+        class="exp-mode-card {{selectedExperienceMode === item.id ? 'active' : ''}}"
+        hover-class="exp-mode-card-hover"
+        hover-stay-time="100"
+        bindtap="selectExperienceMode"
+        data-id="{{item.id}}"
+      >
+        <view class="exp-icon" style="{{selectedExperienceMode === item.id ? 'color:' + themeColor : ''}}">{{item.icon}}</view>
+        <view class="exp-text">
+          <text class="exp-name" style="{{selectedExperienceMode === item.id ? 'color:' + themeColor : ''}}">{{item.name}}</text>
+          <text class="exp-desc">{{item.desc}}</text>
+        </view>
+        <view class="radio-circle {{selectedExperienceMode === item.id ? 'checked' : ''}}" style="{{selectedExperienceMode === item.id ? 'background:' + themeColor + '; border-color:' + themeColor : ''}}">
+          <text wx:if="{{selectedExperienceMode === item.id}}" class="check-icon">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 体验模式哲学说明折叠面板 -->
+    <view class="mode-explanation-panel">
+      <view class="explanation-header" bindtap="toggleExplanation">
+        <text class="explanation-title">{{translations.modeExplanationTitle || '了解我们的体验哲学'}}</text>
+        <text class="explanation-icon {{showExplanation ? 'expanded' : ''}}">▼</text>
+      </view>
+      <view class="explanation-content" style="{{showExplanation ? 'display: block;' : 'display: none;'}}">
+        <view class="explanation-item">
+          <text class="item-title" style="color: {{themeColor}}">✦ {{experienceModes[0].name}}</text>
+          <text class="item-desc">{{translations.extremePhil}}</text>
+        </view>
+        <view class="explanation-item">
+          <text class="item-title" style="color: {{themeColor}}">◎ {{experienceModes[1].name}}</text>
+          <text class="item-desc">{{translations.balancedPhil}}</text>
+        </view>
+        <view class="explanation-item">
+          <text class="item-title" style="color: {{themeColor}}">⊞ {{experienceModes[2].name}}</text>
+          <text class="item-desc">{{translations.freePhil}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 自由模式配置面板 -->
+    <view class="free-config-panel" wx:if="{{selectedExperienceMode === 'free'}}">
+      <!-- 1. 自定义显示元素 -->
+      <view class="section-title">{{translations.uiOptions}}</view>
+      <view class="free-opts">
+        <view
+          wx:for="{{freeUiOptions}}"
+          wx:key="id"
+          class="free-opt-row"
+          bindtap="toggleFreeUiOption"
+          data-id="{{item.id}}"
+        >
+          <text class="free-opt-name">{{item.name}}</text>
+          <switch
+            color="{{themeColor}}"
+            checked="{{item.enabled}}"
+            data-id="{{item.id}}"
+            catchtap="toggleFreeUiOption"
+          />
+        </view>
+      </view>
+
+      <!-- 2. 自定义主题色 (暂时隐藏，保留逻辑作为实验特性) -->
+      <view style="display: none;">
+        <view class="section-title">{{translations.colorCustomization}}</view>
+        <view class="color-picker-row">
+          <text class="color-picker-label">{{translations.selectColor}}</text>
+          <view class="color-picker" bindtap="showColorPicker">
+            <view class="color-preview" style="background: {{customColor || themeColor}}"></view>
+            <text class="color-value">{{customColor || themeColor}}</text>
+          </view>
+        </view>
+        <view class="color-presets">
+          <view wx:for="{{colorPresets}}" wx:key="*this" 
+                class="color-preset {{customColor === item ? 'active' : ''}}"
+                bindtap="selectColorPreset"
+                data-color="{{item}}"
+                style="background: {{item}}; {{customColor === item ? 'box-shadow: 0 0 0 4rpx ' + themeColor + ';' : ''}}"></view>
+        </view>
+      </view>
+
+      <!-- 4. 布局模板选择 -->
+      <view class="section-title">{{translations.layoutTemplate}}</view>
+      <view class="layout-templates">
+        <view wx:for="{{layoutTemplates}}" wx:key="id"
+              class="layout-item {{selectedLayout === item.id ? 'active' : ''}}"
+              hover-class="layout-item-hover"
+              hover-stay-time="100"
+              bindtap="selectLayout"
+              data-id="{{item.id}}">
+          <image src="{{item.preview}}" class="layout-preview" mode="aspectFit"></image>
+          <text class="layout-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 全局设置：字体选择 (仅在英文模式下显示) -->
+    <view class="global-setting-section" wx:if="{{translations.language === 'en'}}">
+      <view class="section-title">{{translations.fontSelection}}</view>
+      <view class="font-options">
+        <view wx:for="{{fontOptions}}" wx:key="id"
+              class="font-option {{selectedFont === item.id ? 'active' : ''}}"
+              bindtap="selectFont"
+              data-id="{{item.id}}"
+              style="{{selectedFont === item.id ? 'border-color:' + themeColor : ''}}">
+          <text class="font-name {{item.id === 'freesans' ? 'font-freesans' : (item.id === 'dejavu' ? 'font-dejavu' : '')}}" 
+                style="{{selectedFont === item.id ? 'color:' + themeColor : ''}}">{{item.name}}</text>
+          <text class="font-sample">{{item.sample}}</text>
+        </view>
+      </view>
+      <view class="font-notice">* {{translations.language === 'en' ? 'Only supports English characters' : '仅支持英文字符（数字/字母）'}}</view>
+    </view>
+
+    <!-- 底部安全区占位（避免内容被 footer-hint 遮挡）-->
+    <view style="height: 180rpx;"></view>
+    
+  </scroll-view>
+
+  <!-- 底部提示 -->
+  <view class="footer-hint">
+    <text>{{translations.changesTakeEffect}}</text>
+  </view>
+  
+</view>

@@ -1,0 +1,104 @@
+/* pages/pause-config/pause-config.wxss */
+page {
+  background: #F8FAFC;
+  --primary-color: #13EC5B;
+}
+
+.container {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.config-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.desc {
+  font-size: 24rpx;
+  color: #475569;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  color: #334155;
+}
+
+.item-desc {
+  font-size: 22rpx;
+  color: #475569;
+}
+
+.picker-val {
+  font-size: 30rpx;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.arrow {
+  color: #64748B;
+  font-size: 32rpx;
+}
+
+.divider {
+  height: 2rpx;
+  background: #F1F5F9;
+  margin: 0 16rpx;
+}
+
+.tip-section {
+  padding: 0 16rpx;
+  margin-top: 16rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  page { background: #111111; }
+  .config-card { background: #1E1E1E; box-shadow: none; }
+  .title { color: #E2E8F0; }
+  .item-title { color: #CBD5E1; }
+  .picker-val { color: #94A3B8; }
+  .divider { background: #1E293B; }
+}

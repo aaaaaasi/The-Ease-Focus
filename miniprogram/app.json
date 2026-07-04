@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/config/config",
+    "pages/focus/focus",
+    "pages/result/result",
+    "pages/stats/stats",
+    "pages/medals/medals",
+    "pages/pause-config/pause-config",
+    "pages/profile/profile",
+    "pages/records/records",
+    "pages/record-detail/record-detail",
+    "pages/share/share",
+    "pages/report/report",
+    "pages/medal-wall/medal-wall",
+    "pages/weekly-report/weekly-report",
+    "pages/experience-mode/experience-mode",
+    "pages/about/about",
+    "pages/changelog/changelog",
+    "pages/diagnostics/diagnostics",
+    "pages/onboarding/onboarding",
+    "pages/setup/setup"
+  ],
+  "window": {
+    "backgroundColor": "#F8F9FA",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F8F9FA",
+    "navigationBarTitleText": "微专注",
+    "navigationBarTextStyle": "black",
+    "pageOrientation": "auto"
+  },
+  "resizable": true,
+  "tabBar": {
+    "custom": true,
+    "color": "#6B7280",
+    "selectedColor": "#13EC5B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "Focus",
+        "iconPath": "image/focus.png",
+        "selectedIconPath": "image/focus-active.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "Stats",
+        "iconPath": "image/records.png",
+        "selectedIconPath": "image/records-active.png"
+      },
+      {
+        "pagePath": "pages/medals/medals",
+        "text": "Achievements",
+        "iconPath": "image/medals.png",
+        "selectedIconPath": "image/medals-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "Profile",
+        "iconPath": "image/profile.png",
+        "selectedIconPath": "image/profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "cloud": true,
+  "darkmode": true,
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true
+}

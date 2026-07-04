@@ -1,0 +1,252 @@
+/* pages/diagnostics/diagnostics.wxss */
+.container {
+    padding: 40rpx 30rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.header {
+    margin-bottom: 40rpx;
+    padding: 0 10rpx;
+}
+
+.title {
+    font-size: 44rpx;
+    font-weight: bold;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 12rpx;
+}
+
+.subtitle {
+    font-size: 26rpx;
+    color: var(--text-sub);
+    line-height: 1.5;
+    display: block;
+}
+
+.section {
+    margin-bottom: 50rpx;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24rpx;
+    padding-right: 10rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: var(--text-color);
+    padding-left: 10rpx;
+    display: block;
+}
+
+.mini-btn {
+    font-size: 24rpx;
+    padding: 10rpx 24rpx;
+    background: transparent;
+    color: var(--primary-color, #13EC5B);
+    border: 2rpx solid var(--primary-color, #13EC5B);
+    border-radius: 30rpx;
+    margin: 0;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.mini-btn::after {
+    border: none;
+}
+
+.mini-btn[disabled] {
+    opacity: 0.5;
+    background: transparent !important;
+    color: var(--primary-color, #13EC5B) !important;
+}
+
+/* 状态列表 */
+.status-list {
+    background: var(--card-bg, #FFFFFF);
+    border-radius: 24rpx;
+    padding: 10rpx 30rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid rgba(0,0,0,0.05);
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 28rpx;
+    color: var(--text-color);
+}
+
+.item-value {
+    font-size: 26rpx;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.item-value.checking { color: #888888; }
+.item-value.checking .status-icon {
+    display: inline-block;
+    animation: rotate 1s linear infinite;
+}
+.item-value.ok { color: var(--primary-color, #13EC5B); }
+.item-value.error { color: #ff4d4f; }
+.item-value.warning { color: #faad14; }
+
+.status-icon {
+    margin-right: 8rpx;
+    font-size: 28rpx;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 操作卡片 */
+.action-card {
+    background: var(--card-bg, #FFFFFF);
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 20rpx;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.action-card-hover {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.action-icon {
+    font-size: 48rpx;
+    margin-right: 24rpx;
+}
+
+.action-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.action-title {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 8rpx;
+}
+
+.action-desc {
+    font-size: 24rpx;
+    color: var(--text-sub);
+    line-height: 1.4;
+}
+
+.instruction-card {
+    background: rgba(19, 236, 91, 0.05);
+    border: 1rpx dashed var(--primary-color, #13EC5B);
+    box-shadow: none;
+}
+
+.instruction-card .action-icon {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+.action-desc.highlight {
+    color: var(--primary-color, #13EC5B);
+    font-weight: 500;
+}
+
+/* 底部反馈区 */
+.footer-actions {
+    margin-top: auto;
+    padding: 40rpx 10rpx 20rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feedback-btn {
+    width: 100%;
+    border-radius: 40rpx;
+    padding: 24rpx 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-bottom: 16rpx;
+    border: none;
+    line-height: 1.2;
+}
+
+.feedback-btn::after {
+    border: none;
+}
+
+.feedback-btn.main {
+    background: var(--primary-color, #13EC5B);
+    color: #FFFFFF;
+    box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.feedback-btn.secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 2rpx solid var(--border-color, #E5E7EB);
+    margin-top: 24rpx;
+}
+
+.feedback-btn .icon {
+    margin-right: 12rpx;
+    font-size: 36rpx;
+}
+
+.hint {
+    font-size: 22rpx;
+    color: var(--text-sub);
+    text-align: center;
+    margin-bottom: 20rpx;
+}
+
+.warning-hint {
+    color: #faad14;
+    padding: 0 20rpx;
+    line-height: 1.4;
+}
+
+/* 深色模式 / 极致模式基础覆盖 */
+@media (prefers-color-scheme: dark) {
+    .status-list, .action-card {
+        background: #2a2a2a;
+        box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+    }
+    .status-item {
+        border-bottom-color: rgba(255,255,255,0.05);
+    }
+    .item-value.ok { color: #13EC5B; }
+    .feedback-btn.secondary {
+        border-color: #444;
+    }
+}

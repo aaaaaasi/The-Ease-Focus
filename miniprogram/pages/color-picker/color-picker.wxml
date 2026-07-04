@@ -1,0 +1,49 @@
+<!--miniprogram/pages/color-picker/color-picker.wxml-->
+<view class="container">
+  <view class="preview-card" style="background: {{hexColor}}; color: {{textColor}}">
+    <text class="hex-value">{{hexColor}}</text>
+    <text class="preview-label">{{translations.previewLabel}}</text>
+  </view>
+
+  <view class="sliders-container">
+    <!-- Hue -->
+    <view class="slider-group">
+      <view class="label-row">
+        <text>{{translations.hue}}</text>
+        <text>{{hue}}°</text>
+      </view>
+      <slider class="hue-slider" min="0" max="360" value="{{hue}}" bindingchange="onHueChange" bindchanging="onHueChange" activeColor="transparent" backgroundColor="transparent" block-size="24"/>
+    </view>
+
+    <!-- Saturation -->
+    <view class="slider-group">
+      <view class="label-row">
+        <text>{{translations.saturation}}</text>
+        <text>{{saturation}}%</text>
+      </view>
+      <slider min="0" max="100" value="{{saturation}}" bindchange="onSatChange" bindchanging="onSatChange" activeColor="#E5E7EB" backgroundColor="#E5E7EB" block-size="24"/>
+    </view>
+
+    <!-- Lightness -->
+    <view class="slider-group">
+      <view class="label-row">
+        <text>{{translations.lightness}}</text>
+        <text>{{lightness}}%</text>
+      </view>
+      <slider min="0" max="100" value="{{lightness}}" bindchange="onLightChange" bindchanging="onLightChange" activeColor="#E5E7EB" backgroundColor="#E5E7EB" block-size="24"/>
+    </view>
+  </view>
+
+  <!-- Presets -->
+  <view class="presets-container">
+    <text class="section-title">{{translations.classicColors}}</text>
+    <view class="preset-grid">
+      <view wx:for="{{presets}}" wx:key="*this" class="preset-item" style="background: {{item}}" bindtap="selectPreset" data-color="{{item}}"></view>
+    </view>
+  </view>
+
+  <!-- Footer -->
+  <view class="footer">
+    <button class="btn-apply" hover-class="btn-apply-hover" hover-stay-time="100" style="background: {{hexColor}}; color: {{textColor}}" bindtap="applyColor">{{translations.applyColor}}</button>
+  </view>
+</view>

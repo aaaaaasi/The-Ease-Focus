@@ -1,0 +1,15 @@
+<svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="80" rx="8" fill="#F8FAFC"/>
+  <rect x="8" y="8" width="104" height="64" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  
+  <!-- 顶部标题区域 -->
+  <rect x="30" y="12" width="60" height="8" rx="2" fill="#13EC5B" opacity="0.2"/>
+  <rect x="30" y="22" width="60" height="4" rx="1" fill="#64748B" opacity="0.5"/>
+  
+  <!-- 中心时间显示 -->
+  <rect x="48" y="32" width="24" height="8" rx="2" fill="#13EC5B" opacity="0.3"/>
+  <rect x="50" y="42" width="20" height="4" rx="1" fill="#64748B" opacity="0.4"/>
+  
+  <!-- 底部按钮 -->
+  <rect x="44" y="56" width="32" height="8" rx="4" fill="#13EC5B" opacity="0.6"/>
+</svg>

@@ -1,0 +1,54 @@
+<!--miniprogram/pages/medals/medals.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- 头部 -->
+  <view class="header-row">
+    <text class="page-title">{{translations.pageTitle}}</text>
+    <text class="wall-btn" style="color: {{themeColor}}" bindtap="goToMedalWall">{{translations.wallButton}}</text>
+  </view>
+
+  <!-- 进度概览 -->
+  <view class="medal-overview">
+    <text class="overview-label">{{translations.overviewLabel}}</text>
+    <view class="progress-info">
+      <text class="p-current">{{unlockedCount}}</text>
+      <text class="p-total">/ {{totalCount}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-inner" style="width: {{totalCount > 0 ? (unlockedCount / totalCount) * 100 + '%' : '0%'}}; background: {{themeColor}}"></view>
+    </view>
+  </view>
+
+  <!-- 已获得勋章 -->
+  <view class="section" wx:if="{{earnedMedals.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">{{translations.earnedSection}}</text>
+      <text class="recent-link" style="color: {{themeColor}}">{{translations.recentActivity}}</text>
+    </view>
+    <view class="medal-grid earned">
+      <view wx:for="{{earnedMedals}}" wx:key="id" class="medal-item" bindtap="openMedalDetail" data-id="{{item.id}}">
+        <view class="medal-icon-box earned" style="background: {{themeColor}}15; border-color: {{themeColor}}30">
+          <image class="medal-icon" src="{{item.iconEarned}}" mode="aspectFit" lazy-load="true"></image>
+          <view class="earned-dot" wx:if="{{item.isNew}}" style="background: {{themeColor}}"></view>
+        </view>
+        <text class="medal-name">{{item.name}}</text>
+        <text class="medal-date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未获得勋章 -->
+  <view class="section">
+    <text class="section-title">{{translations.lockedSection}}</text>
+    <view class="medal-grid locked">
+      <view wx:for="{{lockedMedals}}" wx:key="id" class="medal-item locked" bindtap="openMedalDetail" data-id="{{item.id}}">
+        <view class="medal-icon-box locked">
+          <image class="medal-icon" src="{{item.icon}}" mode="aspectFit" lazy-load="true"></image>
+        </view>
+        <text class="medal-name">{{item.name}}</text>
+        <text class="medal-date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <medal-modal show="{{showModal}}" medal="{{selectedMedal}}" bind:close="closeModal" />
+</view>

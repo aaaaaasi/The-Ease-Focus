@@ -1,0 +1,24 @@
+/* 
+此文件为开发者工具生成，生成时间: 2026/3/14下午4:17:30
+使用方法：
+在 fonts-optimal.wxss 文件末尾引入样式
+```
+@import "./fonts-optimal-wxa-auto-dark.wxss";
+```
+ */
+
+@media (prefers-color-scheme: dark) {
+    .title-bold {
+        font-family: rgb(0, 0, 0);
+    }
+
+    @keyframes breath {
+        0%, 100% {
+            opacity: 0.7;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+}

@@ -1,0 +1,141 @@
+<!--pages/about/about.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <scroll-view scroll-y="true" class="scroll-body" enhanced="true" show-scrollbar="false">
+
+    <!-- ===== 表情包引流——全图 Banner 区 ===== -->
+    <view class="banner-wrapper">
+      <view class="banner-section" bindtap="openStickerPack" hover-class="banner-hover" hover-stay-time="80">
+        <image class="banner-img" src="/image/getmedia.png" mode="aspectFill"></image>
+      </view>
+      <text class="banner-subtext">小蓝脸聊天系列2</text>
+    </view>
+
+    <!-- ===== 应用标识区 ===== -->
+    <view class="app-identity">
+      <view class="app-icon-img-wrap" bindtap="openStickerIP" hover-class="app-icon-hover" hover-stay-time="80">
+        <image class="app-icon-img" src="/image/app-icon.png" mode="aspectFill"></image>
+      </view>
+      <text class="app-name">微专注</text>
+      <text class="app-author" style="font-size: 32rpx; font-weight: 800; color: var(--primary-color, #13EC5B); margin-top: -8rpx; letter-spacing: 2rpx;">by UWNE</text>
+      <view class="version-pill">
+        <text>v2.2.0 · 稳定公测版</text>
+      </view>
+      <view class="changelog-link" bindtap="goToChangelog">
+        <text>查看更新日志 →</text>
+      </view>
+    </view>
+
+    <!-- ===== Slogan ===== -->
+    <view class="slogan-wrap">
+      <text class="slogan">微小，却专注</text>
+      <text class="slogan-en">Small steps, deep focus.</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- ===== 版权声明：白噪音 ===== -->
+    <view class="section-block">
+      <view class="section-row">
+        <view class="section-head">
+          <text class="section-title">白噪音版权声明</text>
+        </view>
+      </view>
+      <view class="section-detail">
+        <view class="license-list">
+          <view class="license-item">
+            <text class="license-name">【舒适】Calm Rhodes Piano and Smooth Synth Pads with Mellow Sub Bass Flow</text>
+            <text class="license-author">juraganvisi · CC 授权可商用</text>
+          </view>
+          <view class="license-item">
+            <text class="license-name">【电钢琴】Calm Rhodes Piano and Smooth Synth Pads with Mellow Sub Bass Flow</text>
+            <text class="license-author">juraganvisi · CC 授权可商用</text>
+          </view>
+          <view class="license-item">
+            <text class="license-name">【钢琴】Calm Classical Piano</text>
+            <text class="license-author">clavier-music · CC 授权可商用</text>
+          </view>
+          <view class="license-item">
+            <text class="license-name">【雨声】Rain Whisper: Calm & Relaxing Ambient Soundscape</text>
+            <text class="license-author">clavier-music · CC 授权可商用</text>
+          </view>
+          <view class="license-item">
+            <text class="license-name">【氛围】Dark Ambient Soundscape Dreamscape</text>
+            <text class="license-author">freemusicforvideo · CC 授权可商用</text>
+          </view>
+          <view class="license-item">
+            <text class="license-name">【冥想】Please Calm My Mind</text>
+            <text class="license-author">music_for_video · CC 授权可商用</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 未来路线图 ===== -->
+    <view class="section-block">
+      <view class="section-row">
+        <view class="section-head">
+          <text class="section-title">开发规划</text>
+        </view>
+      </view>
+      <view class="section-detail">
+        <view class="credit-row" style="background: rgba(19, 236, 91, 0.05); border: 1rpx solid rgba(19, 236, 91, 0.1);">
+          <text class="credit-text" style="color: var(--primary-color); font-weight: 700; margin-bottom: 8rpx;">稳定公测期间，我们将深度细化并调整开发方向。</text>
+          <text class="credit-text">更多提升专注质量的功能模块，敬请期待。</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 设计致谢 ===== -->
+    <view class="section-block">
+      <view class="section-row">
+        <view class="section-head">
+          <text class="section-title">设计致谢</text>
+        </view>
+      </view>
+      <view class="section-detail">
+        <view class="credit-row">
+          <text class="credit-text">图标及 UI/UX 原型部分来源于</text>
+          <text class="credit-brand">Google Stitch</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== AI 辅助开发 ===== -->
+    <view class="section-block">
+      <view class="section-row">
+        <view class="section-head">
+          <text class="section-title">AI 辅助开发</text>
+        </view>
+      </view>
+      <view class="section-detail">
+        <view class="tag-cloud">
+          <view class="ai-tag" wx:for="{{aiModels}}" wx:key="*this">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 开发工具 ===== -->
+    <view class="section-block">
+      <view class="section-row">
+        <view class="section-head">
+          <text class="section-title">开发工具</text>
+        </view>
+      </view>
+      <view class="section-detail">
+        <view class="tag-cloud">
+          <view class="tool-tag" wx:for="{{devTools}}" wx:key="*this">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 落款 ===== -->
+    <view class="footer-sig">
+      <text class="sig-text">by UWNE in 2026</text>
+    </view>
+
+  </scroll-view>
+</view>

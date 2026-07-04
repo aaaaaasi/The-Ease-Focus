@@ -1,0 +1,96 @@
+<!--pages/diagnostics/diagnostics.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}};">
+    <view class="header">
+        <text class="title">{{translations.diagnosticsTitle || '诊断与反馈'}}</text>
+        <text class="subtitle">{{translations.diagnosticsDesc || '如果您在使用中遇到问题，可以在此检查应用状态并尝试修复。'}}</text>
+    </view>
+
+    <!-- 自动诊断结果区 -->
+    <view class="section">
+        <view class="section-header-row">
+            <text class="section-title">{{translations.statusCheck || '系统状态检查'}}</text>
+            <button class="mini-btn" bindtap="runDiagnostics" loading="{{networkStatus === 'checking' || cloudStatus === 'checking'}}" disabled="{{networkStatus === 'checking' || cloudStatus === 'checking'}}">
+                {{networkStatus === 'checking' ? translations.diagnosing : translations.startDiagnostics}}
+            </button>
+        </view>
+        
+        <view class="status-list">
+            <view class="status-item">
+                <text class="item-name">{{translations.networkStatus || '网络连接'}}</text>
+                <view class="item-value {{networkStatus === 'checking' ? 'checking' : (networkStatus === 'ok' ? 'ok' : 'error')}}">
+                    <text class="status-icon">{{networkStatus === 'checking' ? '↻' : (networkStatus === 'ok' ? '✓' : '✗')}}</text>
+                    <text>{{networkType || (networkStatus === 'checking' ? '检查中...' : '离线')}}</text>
+                </view>
+            </view>
+            
+            <view class="status-item">
+                <text class="item-name">{{translations.cloudStatus || '云端同步服务'}}</text>
+                <view class="item-value {{cloudStatus === 'checking' ? 'checking' : (cloudStatus === 'ok' ? 'ok' : 'error')}}">
+                    <text class="status-icon">{{cloudStatus === 'checking' ? '↻' : (cloudStatus === 'ok' ? '✓' : '✗')}}</text>
+                    <text>{{cloudLatency ? (cloudLatency + 'ms') : (cloudStatus === 'checking' ? '检查中...' : (cloudStatus === 'ok' ? '正常' : '异常'))}}</text>
+                </view>
+            </view>
+
+            <view class="status-item">
+                <text class="item-name">{{translations.storageStatus || '本地缓存占用'}}</text>
+                <view class="item-value ok">
+                    <text>{{storageSize}} KB / {{storageLimit}} KB</text>
+                </view>
+            </view>
+
+            <view class="status-item" wx:if="{{offlineRecordsCount > 0}}">
+                <text class="item-name">{{translations.unsyncedData || '待同步记录'}}</text>
+                <view class="item-value warning">
+                    <text>{{offlineRecordsCount}} {{translations.items || '条'}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 操作区 -->
+    <view class="section actions-section">
+        <text class="section-title">{{translations.quickActions || '快捷操作'}}</text>
+        
+        <view class="action-card" hover-class="action-card-hover" bindtap="handleOneClickFix">
+            <view class="action-icon">🔧</view>
+            <view class="action-info">
+                <text class="action-title">{{translations.oneClickFix || '一键修复数据'}}</text>
+                <text class="action-desc">{{translations.oneClickFixDesc || '当记录不显示、不同步或出现严重错误时尝试。会清除错误缓存并重新拉取。'}}</text>
+            </view>
+        </view>
+
+        <view class="action-card" hover-class="action-card-hover" bindtap="forceSyncOffline">
+            <view class="action-icon">☁️</view>
+            <view class="action-info">
+                <text class="action-title">{{translations.forceSync || '强制同步数据'}}</text>
+                <text class="action-desc">{{translations.forceSyncDesc || '合并云端与本地记录，确保双向数据一致。'}}</text>
+            </view>
+        </view>
+
+        <!-- 新增：手动清理缓存引导 -->
+        <view class="action-card instruction-card">
+            <view class="action-icon">🧹</view>
+            <view class="action-info">
+                <text class="action-title">{{translations.clearCacheHint || '手动清理缓存引导'}}</text>
+                <text class="action-desc highlight">{{translations.clearCacheSteps || '如需彻底清理缓存，请前往：微信 -> 我 -> 设置 -> 通用 -> 存储空间 -> 清理缓存'}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 底部反馈区 -->
+    <view class="footer-actions">
+        <!-- 原生体验反馈按钮 -->
+        <button class="feedback-btn main" open-type="feedback">
+            <text class="icon">📝</text>
+            <text>{{translations.submitFeedback || '提交体验反馈'}}</text>
+        </button>
+        <text class="hint">{{translations.feedbackHint || '通过微信官方页面反馈并自动附带日志，帮助我们改进。'}}</text>
+        
+        <!-- 客服按钮 -->
+        <button class="feedback-btn secondary" bindtap="handleContactSupport">
+            <text class="icon">💬</text>
+            <text>{{translations.contactSupport || '联系人工客服'}}</text>
+        </button>
+        <text class="hint warning-hint">{{translations.supportHint || '请注意：客服团队仅有 1 人，消息回复可能不够及时，感谢您的理解与耐心等待。'}}</text>
+    </view>
+</view>

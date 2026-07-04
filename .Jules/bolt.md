@@ -1,0 +1,1 @@
+Learned: Never include variables in `setData` payloads if they are not bound to the WXML template (e.g., variables used exclusively for JS canvas drawing). Use internal instance variables (e.g., `this._varName`) instead to reduce JSBridge serialization overhead in WeChat Mini Programs.

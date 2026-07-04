@@ -1,0 +1,13 @@
+<!--components/privacy-popup/privacy-popup.wxml-->
+<view class="privacy-mask" wx:if="{{show}}">
+  <view class="privacy-dialog">
+    <view class="privacy-title">用户隐私保护提示</view>
+    <view class="privacy-content">
+      感谢您使用本应用。在使用前，请您阅读<text class="privacy-link" bindtap="openPrivacyContract">{{privacyContractName}}</text>。当您点击同意并开始使用产品服务时，即表示您已理解并同意该条款内容，该条款将对您产生法律约束力。如您拒绝，将无法使用相关服务。
+    </view>
+    <view class="privacy-btns">
+      <button class="btn btn-refuse" bindtap="handleDisagree">拒绝</button>
+      <button id="agree-btn" class="btn btn-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="handleAgree">同意</button>
+    </view>
+  </view>
+</view>

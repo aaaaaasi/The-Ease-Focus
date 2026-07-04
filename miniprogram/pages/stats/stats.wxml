@@ -1,0 +1,108 @@
+<!--miniprogram/pages/stats/stats.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- 统计卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <text class="stat-label">{{translations.weekFocus}}</text>
+      <view class="stat-value">
+        <text class="val">{{weeklyHours}}</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">{{translations.monthFocus}}</text>
+      <view class="stat-value">
+        <text class="val">{{monthlyHours}}</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">{{translations.totalFocus}}</text>
+      <view class="stat-value">
+        <text class="val">{{totalHours}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="calendar-card">
+    <view class="calendar-header">
+      <view class="nav-btn" bindtap="prevMonth" hover-class="nav-btn-hover" hover-stay-time="100">‹</view>
+      <text class="calendar-title">{{calendarTitle}}</text>
+      <view class="nav-btn" bindtap="nextMonth" hover-class="nav-btn-hover" hover-stay-time="100">›</view>
+    </view>
+    <view class="weekdays">
+      <text wx:for="{{translations.weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="calendar-grid">
+      <view wx:for="{{calendarDays}}" wx:key="index" 
+            class="day-cell {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isEmpty ? 'empty' : ''}} {{item.hasFocus ? 'has-focus' : ''}}"
+            bindtap="selectDate" data-date="{{item.date}}">
+        <text>{{item.day}}</text>
+        <view wx:if="{{item.hasFocus}}" class="focus-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选中日期详情 -->
+  <view class="day-detail" wx:if="{{selectedDateInfo}}">
+    <view class="detail-header">
+      <text class="detail-date">{{selectedDateInfo.dateStr}}</text>
+      <view class="detail-dot" style="background: {{themeColor}}"></view>
+    </view>
+    <text class="detail-summary">当日专注 {{selectedDateInfo.count}} 次 · 累计 {{selectedDateInfo.timeStr}}</text>
+    <view class="detail-tags">
+      <view wx:for="{{selectedDateInfo.tasks}}" wx:key="name" class="tag" style="background: {{themeColor}}20; color: {{themeColor}}">
+        {{item.name}} {{item.timeStr}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口：专注周报 (仅当近7天有数据时显示) -->
+  <view class="report-entry-card" bindtap="viewWeeklyReport" wx:if="{{hasRecentData}}" hover-class="report-entry-hover" hover-stay-time="100">
+    <view class="report-left">
+      <view class="report-icon-bg" style="background: {{themeColor}}30">
+        <image src="/image/weekly_report.png" mode="aspectFit" class="report-icon"></image>
+      </view>
+      <view class="report-text">
+        <text class="report-title">{{translations.weekReport}}</text>
+        <text class="report-desc">{{translations.weekReportDesc}}</text>
+      </view>
+    </view>
+    <view class="report-arrow">›</view>
+  </view>
+
+  <!-- 近7天趋势：card 始终渲染；无数据时仅显示遮罩，不渲染 canvas -->
+  <view class="section-title">{{translations.weekTrend}}</view>
+  <view class="chart-card">
+    <canvas wx:if="{{hasRecentData}}" type="2d" id="statsChart" class="stats-canvas" bindtap="handleChartTap"></canvas>
+    <!-- 无数据遮罩：canvas 不渲染时占满整个 card -->
+    <view class="empty-chart-overlay" wx:if="{{!hasRecentData}}">
+      <view class="icon-bulb"></view>
+      <text>{{noChartDataHint}}</text>
+    </view>
+  </view>
+
+  <!-- 专注记录 -->
+  <view class="section-header" bindtap="viewAllRecords">
+    <text class="section-title">{{translations.focusRecords}}</text>
+    <view class="view-all">
+      <text>{{translations.viewAll}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+  <view class="record-list">
+    <view wx:for="{{records}}" wx:key="id" class="record-item" bindtap="viewRecordDetail" data-id="{{item.id}}">
+      <view class="record-left">
+        <text class="record-date">{{item.date}}</text>
+        <text class="record-task">{{item.task || translations.untitledTask}}</text>
+      </view>
+      <view class="record-right">
+        <text class="record-duration">{{item.duration}}min</text>
+        <view class="record-status {{item.status === 'success' ? 'success' : 'fail'}}"></view>
+      </view>
+    </view>
+  </view>
+  <!-- 到底提示 -->
+  <view wx:if="{{allLoaded && records.length > 0 && listEndHint}}" class="list-end-hint">
+    <text class="list-end-text">{{listEndHint}}</text>
+  </view>
+</view>

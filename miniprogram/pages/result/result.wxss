@@ -1,0 +1,234 @@
+/* miniprogram/pages/result/result.wxss */
+.container { padding-top: 150rpx; background: var(--bg-color); }
+.result-content { display: flex; flex-direction: column; align-items: center; z-index: 10; }
+.success-icon { width: 160rpx; height: 160rpx; background: var(--card-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 60rpx; }
+
+/* [FIX] 优化文字对比度 - 同时适配浅色和深色模式 */
+.congrats-text { 
+    font-size: 48rpx; 
+    font-weight: 700; 
+    margin-bottom: 12rpx; 
+    color: #000000; /* 浅色模式：纯黑色，确保最高对比度 */
+    letter-spacing: 2rpx;
+}
+.finish-desc { 
+    font-size: 28rpx; 
+    color: #4B5563; /* 中等对比度的灰色 */
+    margin-bottom: 80rpx;
+    opacity: 0.9;
+}
+
+.data-card { 
+    background: var(--card-bg); 
+    border-radius: var(--card-radius); 
+    width: 600rpx; 
+    padding: 40rpx; 
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center; 
+    box-shadow: var(--card-shadow); 
+    margin-bottom: 40rpx;
+    border: 1rpx solid rgba(0, 0, 0, 0.05); /* 添加轻微边框增强层次 */
+}
+.data-item { display: flex; flex-direction: column; align-items: center; }
+.data-val { 
+    font-size: 44rpx; 
+    font-weight: 800; 
+    color: #059669; /* Use a darker green for sufficient contrast */
+    letter-spacing: 1rpx;
+}
+.data-label { 
+    font-size: 22rpx; 
+    color: #6B7280; /* 统一的标签颜色 */
+    margin-top: 8rpx;
+    font-weight: 500;
+}
+.divider { 
+    width: 2rpx; 
+    height: 60rpx; 
+    background: #E5E7EB; /* 更柔和的灰色 */
+}
+.task-info { 
+    font-size: 26rpx; 
+    color: #4B5563;
+    font-weight: 500;
+}
+
+.footer-btns {
+    position: fixed;
+    bottom: 80rpx;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32rpx;
+}
+.btn-primary { 
+    width: 480rpx !important; 
+    border-radius: 56rpx;
+    height: 112rpx;
+    line-height: 112rpx;
+    padding: 0;
+    font-size: 34rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    transition: all 0.2s ease;
+}
+.btn-primary-hover { 
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+.btn-secondary {
+    width: 480rpx !important;
+    height: 112rpx;
+    line-height: 112rpx;
+    background: transparent;
+    color: var(--primary-color);
+    border: 2rpx solid var(--primary-color);
+    border-radius: 56rpx;
+    font-size: 34rpx;
+    font-weight: 600;
+    padding: 0;
+    letter-spacing: 1rpx;
+    transition: all 0.2s ease;
+}
+.btn-secondary-hover { 
+    opacity: 0.8; 
+    background: rgba(19, 236, 91, 0.05);
+    transform: scale(0.98);
+}
+
+.share-canvas {
+    position: fixed;
+    top: 0;
+    left: 100%; /* Move off-screen */
+    width: 375px;
+    height: 500px;
+    visibility: hidden;
+}
+
+/* ===== 深色模式适配 ===== */
+@media (prefers-color-scheme: dark) {
+    .congrats-text {
+        color: #FFFFFF; /* 深色模式：纯白色，确保最高对比度 */
+        text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3); /* 添加轻微阴影增强可读性 */
+    }
+    
+    .finish-desc {
+        color: #D1D5DB; /* 深色模式下的柔和灰色 */
+    }
+    
+    .data-label {
+        color: #9CA3AF; /* 深色模式下的标签颜色 */
+    }
+    
+    .divider {
+        background: #374151; /* 深色模式下的分割线 */
+    }
+    
+    .task-info {
+        color: #D1D5DB; /* 深色模式下的任务信息颜色 */
+    }
+    
+    .data-card {
+        border: 1rpx solid rgba(255, 255, 255, 0.08); /* 深色模式下的边框 */
+    }
+
+    /* [FIX] 解决平衡模式下按钮太暗的问题 */
+    .btn-primary {
+        background: #13EC5B !important; /* Brighter green */
+        color: #000000 !important;
+        box-shadow: 0 8rpx 30rpx rgba(19, 236, 91, 0.5);
+    }
+    .btn-secondary {
+        border-color: #13EC5B !important;
+        color: #13EC5B !important;
+        background: rgba(19, 236, 91, 0.15) !important;
+    }
+    .data-val {
+        color: #13EC5B !important; /* Brighter value text */
+        text-shadow: 0 0 10rpx rgba(19, 236, 91, 0.2);
+    }
+}
+
+/* Level Up Modal Styles */
+.level-up-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInModal 0.4s ease-out forwards;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.level-up-content {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.8);
+    opacity: 0;
+    animation: popUpContent 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s forwards;
+}
+
+@keyframes popUpContent {
+    to { opacity: 1; transform: scale(1); }
+}
+
+.level-badge-container {
+    width: 240rpx; height: 240rpx;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    margin-bottom: 40rpx;
+    box-shadow: 0 0 60rpx var(--primary-color);
+    animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 40rpx var(--primary-color); transform: scale(1); }
+    to { box-shadow: 0 0 80rpx var(--primary-color); transform: scale(1.05); }
+}
+
+.level-icon-text {
+    font-size: 80rpx;
+    font-weight: 900;
+    color: #FFF;
+    text-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+}
+
+.level-up-title {
+    font-size: 56rpx;
+    font-weight: 800;
+    color: #FFF;
+    margin-bottom: 16rpx;
+    letter-spacing: 4rpx;
+    text-shadow: 0 4rpx 16rpx var(--primary-color);
+}
+
+.level-up-desc {
+    font-size: 32rpx;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 60rpx;
+}
+
+.btn-claim {
+    width: 400rpx !important;
+    height: 100rpx;
+    line-height: 100rpx;
+    border-radius: 50rpx;
+    background: #FFF;
+    color: #000;
+    font-size: 36rpx;
+    font-weight: 700;
+    box-shadow: 0 8rpx 32rpx rgba(255,255,255,0.2);
+}

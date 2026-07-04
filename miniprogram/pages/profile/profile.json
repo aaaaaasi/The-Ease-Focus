@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "个人中心",
+    "usingComponents": {
+        "privacy-popup": "/components/privacy-popup/privacy-popup"
+    }
+}

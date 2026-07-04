@@ -1,0 +1,120 @@
+<!--miniprogram/pages/weekly-report/weekly-report.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+
+  <!-- Summary Header -->
+  <view class="summary-header">
+    <view class="flex flex-col">
+      <text class="summary-title">{{translations.weeklyReport}}</text>
+      <text class="summary-date">{{dateRange}}</text>
+    </view>
+    <view class="user-profile">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/image/profile.png'}}" mode="aspectFill"></image>
+      <text class="username">{{userInfo.nickName || translations.focusMaster}}</text>
+    </view>
+  </view>
+
+  <!-- Main Stats Text -->
+  <view class="main-stats">
+    <view class="highlight-title">{{translations.efficientWeek}}</view>
+    <view class="highlight-desc">
+      {{translations.thisWeekYouFocused}} <text class="highlight-val">{{totalHours}} {{translations.hours}}</text>。比上周{{trend >= 0 ? translations.increased : translations.decreased}}了 {{trendAbs}}%。
+    </view>
+  </view>
+
+  <!-- Chart Card -->
+  <view class="chart-card">
+    <view class="card-header">
+      <view class="flex flex-col">
+        <text class="total-hours-label">{{translations.dailyFocusDuration}}</text>
+        <text class="total-hours-val">{{totalHours}} h</text>
+      </view>
+      <view class="trend-badge" style="color: {{trend >= 0 ? '#16A34A' : '#DC2626'}}; background: {{trend >= 0 ? '#DCFCE7' : '#FEE2E2'}}">
+        <text>{{trend >= 0 ? '↗' : '↘'}} {{trendAbs}}%</text>
+      </view>
+    </view>
+
+    <!-- Bar Chart -->
+    <view class="chart-bars">
+      <block wx:for="{{weeklyData}}" wx:key="day">
+        <view class="bar-col group">
+          <view class="bar {{item.hours > 0 ? 'active' : ''}}" style="height: {{item.percentage}}%; background: {{item.hours > 0 ? themeColor : '#E2E8F0'}}"></view>
+          <text class="day-label {{item.hours > 0 ? 'active' : ''}}" style="color: {{item.hours > 0 ? themeColor : '#94A3B8'}}">{{item.dayName}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- Goals Section (Active Days) -->
+  <view class="section-title section-header">{{translations.dailyCheckIn}}</view>
+  <view class="goals-row">
+    <block wx:for="{{weeklyData}}" wx:key="day">
+      <view class="goal-item">
+        <text class="goal-day">{{item.dayName}}</text>
+        <view class="status-icon {{item.hours > 0 ? 'status-check' : 'status-miss'}}">
+          <text>{{item.hours > 0 ? '✓' : '✕'}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Achievements Section -->
+  <view class="section-title section-header">{{translations.achievementsThisWeek}}</view>
+  <view class="achievements-grid">
+    <block wx:if="{{achievements.length > 0}}">
+      <view class="achievement-card" wx:for="{{achievements}}" wx:key="*this">
+        <view class="medal-icon-bg bg-yellow">
+          <image src="{{item.icon}}" style="width: 48rpx; height: 48rpx;" mode="aspectFit"></image>
+        </view>
+        <view>
+          <view class="ach-title">{{item.name}}</view>
+          <view class="ach-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view style="grid-column: span 2; text-align: center; color: #94A3B8; font-size: 28rpx; padding: 40rpx;">
+        {{translations.noNewAchievements}}
+      </view>
+    </block>
+  </view>
+
+  <!-- Template Selection -->
+  <view class="section-title section-header">{{translations.selectPosterStyle}}</view>
+  <view class="template-grid">
+    <view 
+      wx:for="{{posterTemplates}}" 
+      wx:key="id" 
+      class="template-item {{selectedTemplate === item.id ? 'active' : ''}}"
+      hover-class="template-item-hover"
+      hover-stay-time="100"
+      bindtap="selectTemplate" 
+      data-id="{{item.id}}"
+    >
+      <view class="template-preview {{item.id}}">
+        <view class="preview-bar"></view>
+        <view class="preview-bar short"></view>
+      </view>
+      <text class="template-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- Options -->
+  <view class="options-section">
+    <view class="option-row" bindtap="toggleShowAchievement">
+      <text class="option-label">{{translations.showAchievementBadge}}</text>
+      <switch checked="{{posterOptions.showAchievement}}" color="{{themeColor}}" />
+    </view>
+  </view>
+
+  <!-- Canvas (hidden) -->
+  <canvas type="2d" id="reportCanvas" class="report-canvas" style="width: 375px; height: 667px;"></canvas>
+
+  <!-- Footer -->
+  <view class="footer">
+    <button class="poster-btn" hover-class="poster-btn-hover" hover-stay-time="100" bindtap="generatePoster">
+      <image src="/image/share.png" style="width: 40rpx; height: 40rpx; filter: invert(1);" mode="aspectFit"></image>
+      {{translations.generatePoster}}
+    </button>
+  </view>
+
+</view>

@@ -1,0 +1,155 @@
+/* 最优字体配置 - 微专注 */
+/* 英文使用自定义字体，中文使用系统字体（排除微软雅黑） */
+
+/*
+ * 字体许可声明:
+ * 
+ * DejaVu Sans - Copyright 2023 by DejaVu Fonts (免费商用)
+ * FreeSans - Copyright 2023 by Free Software Foundation (免费商用)
+ * 系统字体 - 使用各平台原生字体
+ */
+
+/* ========== 英文 - 自定义字体 ========== */
+
+/* 英文 - DejaVu Sans (平衡模式) */
+@font-face {
+  font-family: 'DejaVu Sans-EN';
+  src: url('https://gstatic.loli.net/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiA8.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  /* 仅包含拉丁字母范围 */
+  unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+0250-02AF;
+}
+
+@font-face {
+  font-family: 'DejaVu Sans-EN';
+  src: url('https://gstatic.loli.net/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjalmUiA8.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+0250-02AF;
+}
+
+/* 英文 - FreeSans (极致模式) */
+@font-face {
+  font-family: 'FreeSans-EN';
+  src: url('https://gstatic.loli.net/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aX8.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+0250-02AF;
+}
+
+@font-face {
+  font-family: 'FreeSans-EN';
+  src: url('https://gstatic.loli.net/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM73w5aX8.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+0250-02AF;
+}
+
+/* ========== 中文 - 系统字体（排除微软雅黑） ========== */
+
+/* 中文 - iOS/macOS: 苹方 */
+@font-face {
+  font-family: 'System-CN-iOS';
+  src: local('PingFang SC'), local('PingFang TC');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+F900-FAFF;
+}
+
+/* 中文 - Android: Noto Sans CJK */
+@font-face {
+  font-family: 'System-CN-Android';
+  src: local('Noto Sans CJK SC'), local('Noto Sans CJK TC');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+F900-FAFF;
+}
+
+/* 中文 - HarmonyOS: HarmonyOS Sans */
+@font-face {
+  font-family: 'System-CN-HarmonyOS';
+  src: local('HarmonyOS Sans SC');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+F900-FAFF;
+}
+
+/* 中文 - Linux: WenQuanYi Micro Hei */
+@font-face {
+  font-family: 'System-CN-Linux';
+  src: local('WenQuanYi Micro Hei');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+F900-FAFF;
+}
+
+/* ========== 综合字体族 ========== */
+
+/* 平衡模式 - 英文用 DejaVu Sans，中文用系统字体 */
+.font-balanced {
+  font-family: 
+    'DejaVu Sans-EN',                    /* 英文 */
+    'PingFang SC', 'Noto Sans CJK SC',    /* 中文 */
+    -apple-system, BlinkMacSystemFont,    /* 兜底 */
+    sans-serif;
+}
+
+/* 极致模式 - 英文用 FreeSans，中文用系统字体 */
+.font-extreme {
+  font-family: 
+    'FreeSans-EN',                       /* 英文 */
+    'PingFang SC', 'Noto Sans CJK SC',    /* 中文 */
+    -apple-system, BlinkMacSystemFont,    /* 兜底 */
+    sans-serif;
+}
+
+/* 自由模式 - 可自定义 */
+.font-freesans {
+  font-family: 
+    'FreeSans-EN',
+    'PingFang SC', 'Noto Sans CJK SC',
+    -apple-system, BlinkMacSystemFont,
+    sans-serif;
+}
+
+.font-dejavu {
+  font-family: 
+    'DejaVu Sans-EN',
+    'PingFang SC', 'Noto Sans CJK SC',
+    -apple-system, BlinkMacSystemFont,
+    sans-serif;
+}
+
+.font-system {
+  font-family: 
+    -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC',
+    sans-serif;
+}
+
+/* 标题使用粗体 */
+.title-bold {
+  font-weight: 700;
+  font-family: inherit;
+}
+
+/* 极致模式文字发光效果 */
+.text-glow {
+  text-shadow: 
+    0 0 10rpx rgba(19, 236, 91, 0.5),
+    0 0 20rpx rgba(19, 236, 91, 0.3),
+    0 0 40rpx rgba(19, 236, 91, 0.1);
+}
+
+/* 呼吸动画 */
+@keyframes breath {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.text-breath {
+  animation: breath 3s ease-in-out infinite;
+}
+
+@import 'fonts-optimal-wxa-auto-dark.wxss';

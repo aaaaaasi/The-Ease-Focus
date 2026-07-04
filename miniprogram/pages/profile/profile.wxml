@@ -1,0 +1,129 @@
+<!--miniprogram/pages/profile/profile.wxml-->
+<privacy-popup></privacy-popup>
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}; --icon-color: {{themeColor}}">
+  <!-- 用户卡片 -->
+  <view class="user-card {{experienceModeClass}}">
+    <!-- 未登录状态 -->
+    <block wx:if="{{!isLoggedIn}}">
+       <view class="avatar-placeholder">
+        <image src="/image/profile.png" mode="aspectFit" style="width: 100%; height: 100%; opacity: 0.5;"></image>
+      </view>
+      <view class="user-info">
+        <text class="login-hint">{{uiText.loginHint}}</text>
+        <button class="btn-login" style="background: {{themeColor}}" bindtap="handleLogin">
+          <text>{{uiText.oneClickLogin}}</text>
+        </button>
+      </view>
+    </block>
+    <!-- 已登录状态 -->
+    <block wx:else>
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"></image>
+        <view class="avatar-placeholder" wx:else>
+          <image src="/image/profile.png" mode="aspectFit" style="width: 100%; height: 100%; opacity: 0.5;"></image>
+        </view>
+        <view class="edit-badge">
+          <image src="/image/icon_edit.svg" mode="aspectFit" style="width: 32rpx; height: 32rpx;"></image>
+        </view>
+      </button>
+      <view class="user-info" style="align-items: flex-start;">
+        <view class="nickname-wrapper" style="display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 12rpx;">
+          <input type="nickname" class="nickname-input" placeholder="{{uiText.placeholderNickname}}" value="{{userInfo.nickName}}" bindchange="onUpdateNickname" bindblur="onUpdateNickname" maxlength="12" style="width: auto; min-width: 200rpx; text-align: left;" />
+          <view class="level-badge" style="background: {{themeColor}}; color: #fff; font-size: 20rpx; padding: 4rpx 10rpx; border-radius: 8rpx; font-weight: bold; white-space: nowrap;" wx:if="{{stats.level}}">
+             Lv.{{stats.level}} {{stats.levelName}}
+          </view>
+        </view>
+        <text class="user-stats">{{uiText.totalHours}} {{stats.totalHours}} {{uiText.hoursUnit}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card {{experienceModeClass}}" wx:if="{{isLoggedIn}}">
+    <view class="stat-item">
+      <text class="stat-value" style="color: {{themeColor}}">{{stats.totalSessions}}</text>
+      <text class="stat-label">{{uiText.totalSessionsLabel}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value" style="color: {{themeColor}}">{{stats.currentStreak}}</text>
+      <text class="stat-label">{{uiText.currentStreakLabel}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="section-title">{{uiText.featuresTitle}}</view>
+    <view class="menu-list {{experienceModeClass}}">
+      <view wx:for="{{menuItems}}" wx:key="id" class="menu-item-wrapper">
+        <button wx:if="{{item.openType}}" class="menu-item btn-reset" open-type="{{item.openType}}" style="width: 100%; border: none; padding: 0; background: transparent; font-weight: normal; line-height: inherit; text-align: left;">
+          <view class="menu-left">
+            <image class="menu-icon" src="{{item.icon}}" mode="aspectFit"></image>
+            <text class="menu-name">{{item.name}}</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </button>
+        <view wx:else class="menu-item" hover-class="menu-item-hover" hover-stay-time="100" bindtap="onMenuTap" data-url="{{item.url}}" data-id="{{item.id}}">
+          <view class="menu-left">
+            <image class="menu-icon" src="{{item.icon}}" mode="aspectFit"></image>
+            <text class="menu-name">{{item.name}}</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="settings-section">
+    <view class="section-title">{{uiText.settingsTitle}}</view>
+    <view class="setting-list {{experienceModeClass}}">
+      <view wx:for="{{settings}}" wx:key="id" class="setting-item" bindtap="onSettingTap" data-id="{{item.id}}" data-url="{{item.url}}" data-type="{{item.type}}">
+        <view class="setting-left">
+          <image class="setting-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text class="setting-name">{{item.name}}</text>
+        </view>
+        <view class="setting-right">
+          <block wx:if="{{item.type === 'link'}}">
+            <text class="menu-arrow">›</text>
+          </block>
+          <block wx:else>
+            <switch color="{{themeColor}}" checked="{{item.enabled}}" data-id="{{item.id}}" catchchange="onToggleSetting" />
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="btn-logout" bindtap="handleLogout">{{uiText.logoutBtn}}</button>
+    <button class="btn-delete-account" bindtap="handleDeleteAccount">{{uiText.deleteAccountBtn}}</button>
+  </view>
+
+  <!-- 语言设置 -->
+  <view class="settings-section">
+    <view class="section-title">Language</view>
+    <view class="setting-list">
+      <view class="setting-item" bindtap="toggleLanguage">
+        <view class="setting-left">
+          <image class="setting-icon" src="/image/icon_component.png" mode="aspectFit"></image>
+          <text class="setting-name">{{uiText.languageLabel}}</text>
+        </view>
+        <view class="setting-right">
+          <text class="language-value">{{language === 'en' ? 'English' : '中文'}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info" style="margin-bottom: 40rpx;">
+    <text>Ease Focus v2.2.0</text>
+    <view class="credits" style="margin-top: 20rpx; font-size: 22rpx; color: #b0b0b0; display: flex; flex-direction: column; align-items: center; line-height: 1.6;">
+      <text style="color: {{themeColor}}; font-size: 20rpx; font-weight: 500; margin: 4rpx 0;">Mainly co-crafted by UWNE & KWNE</text>
+      <text style="font-size: 20rpx; opacity: 0.8;">2026.03.25</text>
+    </view>
+  </view>
+</view>

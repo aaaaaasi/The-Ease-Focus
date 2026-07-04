@@ -1,0 +1,78 @@
+<!--miniprogram/pages/records/records.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+  <!-- Weekly Report Banner -->
+  <view class="report-banner" bindtap="goToWeeklyReport">
+    <view class="banner-content">
+      <view class="banner-text">
+        <text class="banner-tag">NEW</text>
+        <text class="banner-title">{{translations.weeklyReport}}</text>
+        <text class="banner-subtitle">{{translations.weeklyReportDesc}}</text>
+      </view>
+      <text class="banner-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="group-list">
+    <block wx:for="{{groupedRecords}}" wx:key="title" wx:for-item="group" wx:for-index="parentIndex">
+      <!-- Section Header -->
+      <view class="section-header">
+        <text class="section-title">{{group.title}}</text>
+        <view class="header-right">
+             <view class="section-badge" style="background: {{themeColor}}1A; color: {{themeColor}}">
+               {{group.totalTimeStr}}
+             </view>
+        </view>
+      </view>
+      
+      <!-- Records List -->
+      <view class="record-list">
+        <block wx:for="{{group.items}}" wx:key="_id" wx:for-item="record">
+          <view class="record-card {{record.isLocal ? 'local-record' : ''}}" 
+                bindtap="handleCardTap" 
+                hover-class="record-card-hover"
+                data-id="{{record._id}}" 
+                data-islocal="{{record.isLocal}}"
+                data-index="{{index}}"
+                data-groupindex="{{parentIndex}}" 
+                style="{{record.isLocal ? 'border-left: 6rpx solid #ff4d4f; background: #fff1f0;' : ''}}">
+            <view class="card-left">
+              <view class="icon-box" style="background:{{record.isLocal ? '#ffccc7' : themeColor + '1A'}};">
+                <view class="task-icon icon-{{record.icon}}" style="{{record.isLocal ? '--icon-color: #ff4d4f' : '--icon-color: ' + themeColor}}"></view>
+              </view>
+              <view class="record-info">
+                <text class="record-task">{{record.taskName}}</text>
+                <text class="record-time-range">{{record.timeRange}}</text>
+                <text class="sync-hint" wx:if="{{record.isLocal}}" style="color: #ff4d4f; font-size: 20rpx;">{{translations.retryUpload}}</text>
+              </view>
+            </view>
+            <view class="card-right">
+              <text class="record-duration" style="color: {{themeColor}}">{{record.duration}} {{translations.minutes}}</text>
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+          <!-- Divider unless last item -->
+          <view class="divider" wx:if="{{index < group.items.length - 1}}"></view>
+        </block>
+      </view>
+      
+      <!-- Section Divider -->
+      <view class="section-divider" wx:if="{{index < groupedRecords.length - 1}}"></view>
+    </block>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!isLoading && groupedRecords.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text>{{translations.noRecords}}</text>
+    </view>
+    
+    <!-- Loading -->
+    <view class="loading-box" wx:if="{{isLoading}}">
+      <view class="spinner"></view>
+    </view>
+
+    <!-- 到底提示 -->
+    <view wx:if="{{!isLoading && groupedRecords.length > 0 && listEndHint}}" class="list-end-hint">
+      <text class="list-end-text">{{listEndHint}}</text>
+    </view>
+  </view>
+</view>

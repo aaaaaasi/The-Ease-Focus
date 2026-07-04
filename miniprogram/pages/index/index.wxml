@@ -1,0 +1,38 @@
+<view class="sync-status {{hasSyncError ? 'error' : 'success'}}" style="{{hasSyncError ? 'background:#ff4d4f' : 'background:' + themeColor + '1A'}}">
+    <view class="sync-content">
+        <view class="sync-icon-box">
+          <view wx:if="{{hasSyncError}}" class="icon-warning"></view>
+          <view wx:else class="icon-cloud"></view>
+        </view>
+        <view class="sync-text-col">
+            <text class="sync-text">{{syncStatusText}}</text>
+            <text class="sync-account-hint" wx:if="{{!hasSyncError}}">{{syncAccountHint}}</text>
+        </view>
+    </view>
+    <!-- 诊断按钮 -->
+    <view class="diagnostic-btn" hover-class="diagnostic-btn-hover" bindtap="showDiagnosticModal" role="button" aria-label="{{translations.diagnostic}}">
+        <view class="icon-question"></view>
+    </view>
+</view>
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}};">
+  <view class="header">
+    <view style="display: flex; align-items: baseline; gap: 12rpx;">
+      <text class="title">Ease Focus</text>
+      <text style="font-size: 20rpx; color: var(--primary-color); opacity: 0.8; font-weight: bold; border: 1rpx solid var(--primary-color); padding: 2rpx 8rpx; border-radius: 6rpx;">稳定公测版</text>
+    </view>
+  </view>
+  <view class="date-info">
+    <text class="date-text">{{dateStr}}</text>
+    <text class="day-text">{{dayStr}}</text>
+  </view>
+  <view class="timer-container" bindtap="goToConfig">
+    <!-- timerRing 进度环和时钟：绝对定位在上层 (z-index:10) -->
+    <canvas type="2d" id="timerRing" class="timer-ring"></canvas>
+  </view>
+  <view class="action-btn" hover-class="action-btn-hover" hover-stay-time="100" bindtap="startFocus">
+    <text>{{translations.startFocus}}</text>
+  </view>
+  <view class="quote-container">
+    <text class="quote">{{translations.quote}}</text>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}};">
+  <view class="result-content">
+    <view class="success-icon">
+      <image src="/image/focus_complete.png" mode="aspectFit" style="width: 160rpx; height: 160rpx;"></image>
+    </view>
+    <text class="congrats-text">{{translations.congrats}}</text>
+    <text class="finish-desc">{{translations.youDidIt}}</text>
+    <view class="data-card">
+      <view class="data-item">
+        <text class="data-val">{{duration}}</text>
+        <text class="data-label">{{translations.focusMinutes}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="data-item">
+        <text class="data-val">+{{exp}}</text>
+        <text class="data-label">{{translations.expPoints}}</text>
+      </view>
+    </view>
+    <view class="task-info" wx:if="{{taskName}}">
+      <text class="task-label">{{translations.task}}: </text>
+      <text class="task-val">{{taskName}}</text>
+    </view>
+  </view>
+  <view class="footer-btns">
+    <button class="btn-secondary share-btn" bindtap="generateShareImage">
+      {{translations.generateShare}}
+    </button>
+    <button class="btn-primary" bindtap="goBack">
+      {{translations.backHome}}
+    </button>
+  </view>
+  
+  <!-- Canvas for sharing (off-screen) -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+
+  <!-- Level Up Gamification Modal -->
+  <view class="level-up-modal" wx:if="{{showLevelUp}}">
+    <view class="level-up-content">
+      <view class="level-badge-container">
+        <text class="level-icon-text">Lv.{{newLevel}}</text>
+      </view>
+      <text class="level-up-title">恭喜升级！</text>
+      <text class="level-up-desc">您的新头衔是「{{newLevelName}}」</text>
+      <button class="btn-claim" bindtap="closeLevelUp">太棒了</button>
+    </view>
+  </view>
+</view>

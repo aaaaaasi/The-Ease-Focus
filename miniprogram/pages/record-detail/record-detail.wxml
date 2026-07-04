@@ -1,0 +1,184 @@
+<!--miniprogram/pages/record-detail/record-detail.wxml-->
+<view class="container {{experienceModeClass}}" style="--primary-color: {{themeColor}}">
+
+  <!-- ===== HERO BLOCK: 时长 + 任务名 + 日期 ===== -->
+  <view class="hero-block">
+    <view class="hero-duration">{{record.duration}}</view>
+    <text class="hero-unit">{{translations.focusDuration}}</text>
+
+    <view class="task-name-row" bindtap="showRenameDialog">
+      <text class="task-name-text">{{record.taskName || translations.untitledFocus}}</text>
+      <image class="edit-icon" src="/image/icon_edit.svg" mode="aspectFit" style="width: 28rpx; height: 28rpx;"></image>
+    </view>
+
+    <view class="date-chip">
+      <image src="/image/icon_calendar.svg" mode="aspectFit" style="width: 28rpx; height: 28rpx;"></image>
+      <text>{{record.dateStr}}</text>
+    </view>
+  </view>
+
+  <!-- ===== TIME MODULE: 开始 + 结束 in one card ===== -->
+  <view class="section">
+    <view class="time-row">
+      <view class="time-cell">
+        <text class="time-label">{{translations.startTime}}</text>
+        <text class="time-value">{{record.startTimeStr}}</text>
+      </view>
+      <view class="time-cell">
+        <text class="time-label">{{translations.endTime}}</text>
+        <text class="time-value">{{record.endTimeStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== INTERRUPTION MODULE: 切后台 + 暂停 合并 ===== -->
+  <view class="section" wx:if="{{record.totalBackgroundCount > 0 || record.totalPauseCount > 0}}">
+    <!-- 切后台（有数据才显示） -->
+    <view class="stat-row" wx:if="{{record.totalBackgroundCount > 0}}">
+      <view class="stat-icon-bg" style="background: #FFF7ED;">
+        <image src="/image/icon_phone.svg" mode="aspectFit" style="width: 40rpx; height: 40rpx;"></image>
+      </view>
+      <view class="stat-text">
+        <text class="stat-primary">{{translations.backgroundLeft}}</text>
+        <text class="stat-secondary">{{translations.totalDuration}}: {{record.totalBackgroundDurationStr || '0秒'}}</text>
+      </view>
+      <text class="stat-count" style="color: #F97316;">{{record.totalBackgroundCount}}</text>
+    </view>
+    <!-- 暂停（有数据才显示） -->
+    <view class="stat-row" wx:if="{{record.totalPauseCount > 0}}">
+      <view class="stat-icon-bg" style="background: #EFF6FF;">
+        <image src="/image/pause.png" mode="aspectFit" style="width: 40rpx; height: 40rpx;"></image>
+      </view>
+      <view class="stat-text">
+        <text class="stat-primary">{{translations.pause}}</text>
+        <text class="stat-secondary">{{translations.totalDuration}}: {{record.totalPauseDurationStr || '0秒'}}</text>
+      </view>
+      <text class="stat-count" style="color: #3B82F6;">{{record.totalPauseCount}}</text>
+    </view>
+  </view>
+
+  <!-- 无切后台+无暂停：合并显示一条鼓励语 -->
+  <view class="encourage-card" wx:if="{{record && !record.totalBackgroundCount && !record.totalPauseCount}}">
+    <text class="encourage-icon">✦</text>
+    <text class="encourage-text" style="color: {{themeColor}}">{{record.encourageBackground || '全程专注，零干扰！'}}</text>
+  </view>
+
+  <!-- 有切后台但无暂停：在暂停区域单独鼓励 -->
+  <view class="encourage-card encourage-card--mini" wx:if="{{record && record.totalBackgroundCount > 0 && !record.totalPauseCount}}">
+    <text class="encourage-text encourage-text--mini">{{record.encouragePause || '全程无暂停！'}}</text>
+  </view>
+
+  <!-- 无切后台但有暂停：在切后台区域单独鼓励 -->
+  <view class="encourage-card encourage-card--mini" wx:if="{{record && !record.totalBackgroundCount && record.totalPauseCount > 0}}">
+    <text class="encourage-text encourage-text--mini">{{record.encourageBackground || '全程无切后台！'}}</text>
+  </view>
+
+  <!-- ===== VIS BAR ===== -->
+  <view class="vis-section" wx:if="{{record}}">
+    <view class="vis-bar">
+      <view class="vis-segment focus" style="width:{{(record.focusPercent || 0) + '%'}};background:{{themeColor}}"></view>
+      <view class="vis-segment pause" style="width:{{(record.pausePercent || 0) + '%'}};background:#FDBA74"></view>
+    </view>
+    <view class="vis-labels">
+      <text>{{translations.focus}} {{record.focusPercent || 0}}%</text>
+      <text>{{translations.rest}} {{record.pausePercent || 0}}%</text>
+    </view>
+  </view>
+
+  <!-- ===== PAUSE RECORDS LIST ===== -->
+  <view class="list-section" wx:if="{{record.pauseRecords && record.pauseRecords.length > 0}}">
+    <view class="list-header">
+      <view class="header-left">
+        <image src="/image/pause.png" mode="aspectFit" style="width: 36rpx; height: 36rpx;"></image>
+        <text>{{translations.pauseRecords}}</text>
+      </view>
+      <view class="count-chip">{{translations.total}} {{record.pauseRecords.length}} {{translations.times}}</view>
+    </view>
+    <block wx:for="{{record.pauseRecords}}" wx:key="index">
+      <view class="list-item">
+        <view class="item-left">
+          <view class="vertical-bar" style="background: {{themeColor}}"></view>
+          <view class="text-col">
+            <text class="item-time">{{item.timeRange}}</text>
+            <text class="item-label">{{item.label}}</text>
+          </view>
+        </view>
+        <text class="item-duration">{{item.duration}} 秒</text>
+      </view>
+      <view class="divider" wx:if="{{index < record.pauseRecords.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- ===== BACKGROUND RECORDS LIST ===== -->
+  <view class="list-section" wx:if="{{record.backgroundRecords && record.backgroundRecords.length > 0}}">
+    <view class="list-header">
+      <view class="header-left">
+        <image src="/image/icon_phone.svg" mode="aspectFit" style="width: 36rpx; height: 36rpx;"></image>
+        <text>{{translations.backgroundRecords}}</text>
+      </view>
+      <view class="count-chip">{{translations.total}} {{record.backgroundRecords.length}} {{translations.times}}</view>
+    </view>
+    <block wx:for="{{record.backgroundRecords}}" wx:key="index">
+      <view class="list-item">
+        <view class="item-left">
+          <view class="vertical-bar" style="background: #F97316"></view>
+          <view class="text-col">
+            <text class="item-time">{{item.timeRange}}</text>
+            <text class="item-label">{{item.label}}</text>
+          </view>
+        </view>
+        <text class="item-duration">{{item.duration}} 秒</text>
+      </view>
+      <view class="divider" wx:if="{{index < record.backgroundRecords.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- ===== LAP RECORDS LIST ===== -->
+  <view class="list-section" wx:if="{{record.lapRecords && record.lapRecords.length > 0}}">
+    <view class="list-header">
+      <view class="header-left">
+        <image src="/image/icon_timer.svg" mode="aspectFit" style="width: 36rpx; height: 36rpx;"></image>
+        <text>{{translations.lapRecords}}</text>
+      </view>
+      <view class="count-chip">{{translations.total}} {{record.lapRecords.length}} {{translations.times}}</view>
+    </view>
+    <block wx:for="{{record.lapRecords}}" wx:key="index">
+      <view class="list-item">
+        <view class="item-left">
+          <view class="vertical-bar" style="background: {{themeColor}}"></view>
+          <view class="text-col">
+            <text class="item-time" style="color: {{themeColor}}; font-weight: 700;">{{item.timeLabel}}</text>
+            <text class="item-label">{{item.note || translations.noNote}}</text>
+          </view>
+        </view>
+        <text class="item-duration">第 {{index + 1}} {{translations.times}}</text>
+      </view>
+      <view class="divider" wx:if="{{index < record.lapRecords.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- ===== FOOTER ACTIONS ===== -->
+  <view class="footer">
+    <view class="btn-icon {{showDeleteHint ? 'btn-icon--danger' : ''}}" bindtap="onDeleteBtnTap" bindlongpress="deleteRecord">
+      <image src="/image/icon_trash.svg" mode="aspectFit" style="width: 40rpx; height: 40rpx; opacity: {{showDeleteHint ? 1 : 0.7}}"></image>
+      <text>{{showDeleteHint ? translations.longPressToDelete : translations.delete}}</text>
+    </view>
+    <button class="btn-share" style="background: {{themeColor}}" bindtap="shareRecord">
+      <image src="/image/share.png" mode="aspectFit" style="width: 36rpx; height: 36rpx;"></image>
+      <text>{{translations.shareRecord}}</text>
+    </button>
+  </view>
+
+  <!-- ===== 重命名弹窗 ===== -->
+  <view class="modal" wx:if="{{showRenameModal}}">
+    <view class="modal-content">
+      <text class="modal-title">{{translations.renameFocus}}</text>
+      <input class="rename-input" value="{{newTaskName}}" bindinput="onNameInput" placeholder="{{translations.enterNewName}}" maxlength="30" />
+      <view class="modal-btns">
+        <button class="modal-btn-cancel" bindtap="hideRenameModal">{{translations.cancel}}</button>
+        <button class="modal-btn-confirm" style="background: {{themeColor}} !important;" bindtap="confirmRename">{{translations.confirm}}</button>
+      </view>
+    </view>
+  </view>
+
+</view>

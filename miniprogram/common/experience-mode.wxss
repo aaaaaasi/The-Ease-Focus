@@ -1,0 +1,278 @@
+/* 全局体验模式样式系统 */
+/* 确保所有页面保持一致的用户体验 */
+
+/* ========== 字体系统 ========== */
+.font-balanced {
+  font-family: 'DejaVu Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.font-extreme {
+  font-family: 'FreeSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ========== 背景系统 ========== */
+/* 清爽干净背景（平衡模式） */
+.bg-clean {
+  background: linear-gradient(135deg, 
+    #F8FAFC 0%, 
+    #FFFFFF 50%, 
+    #F1F5F9 100%);
+}
+
+/* 深色科技背景（极致模式） */
+.bg-dark-tech {
+  background: linear-gradient(135deg, 
+    #0A0F1C 0%, 
+    #1A1F2E 30%, 
+    #2A2F40 70%, 
+    #1E293B 100%);
+  position: relative;
+}
+
+.bg-dark-tech::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(19, 236, 91, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 60% 20%, rgba(236, 72, 153, 0.02) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+  animation: ambientGlow 15s ease-in-out infinite alternate;
+}
+
+.bg-dark-tech::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2rpx,
+      rgba(255, 255, 255, 0.01) 2rpx,
+      rgba(255, 255, 255, 0.01) 4rpx
+    );
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* 自定义背景（自由模式） */
+.bg-custom {
+  background: var(--custom-bg, #F8FAFC);
+}
+
+/* ========== 特效系统 ========== */
+/* 文字发光效果 */
+.text-glow {
+  text-shadow: 
+    0 0 10rpx rgba(19, 236, 91, 0.5),
+    0 0 20rpx rgba(19, 236, 91, 0.3),
+    0 0 40rpx rgba(19, 236, 91, 0.1);
+}
+
+/* 呼吸动画 */
+@keyframes breath {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.text-breath {
+  animation: breath 3s ease-in-out infinite;
+}
+
+/* 玻璃拟态效果 */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.1),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 动态背景动画 */
+@keyframes ambientGlow {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-5%, -5%);
+  }
+}
+
+.dynamic-background::before {
+  animation: ambientGlow 15s ease-in-out infinite alternate;
+}
+
+/* ========== 卡片系统 ========== */
+/* 极致模式卡片 */
+.card-extreme {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 32rpx;
+  box-shadow: 
+    0 12rpx 48rpx rgba(0, 0, 0, 0.4),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.2),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40rpx);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-extreme-hover {
+  transform: scale(0.98);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* 平衡模式卡片 */
+.card-balanced {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 28rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.08),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.04),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.6);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  transition: all 0.3s ease;
+}
+
+.card-balanced-hover {
+  transform: scale(0.98);
+}
+
+/* 自由模式卡片 */
+.card-custom {
+  background: var(--card-bg, rgba(255, 255, 255, 0.9));
+  border-radius: var(--card-radius, 28rpx);
+  box-shadow: var(--card-shadow, 0 8rpx 32rpx rgba(0, 0, 0, 0.08));
+  border: 2rpx solid var(--card-border, rgba(255, 255, 255, 0.8));
+  backdrop-filter: blur(20rpx);
+}
+
+/* ========== 文字系统 ========== */
+.text-extreme {
+  color: #FFFFFF;
+}
+
+.text-balanced {
+  color: var(--text-main, #1E293B);
+}
+
+.text-custom {
+  color: var(--text-main, #1E293B);
+}
+
+.text-secondary-extreme {
+  color: #94A3B8;
+}
+
+.text-secondary-balanced {
+  color: var(--text-sub, #64748B);
+}
+
+.text-secondary-custom {
+  color: var(--text-sub, #64748B);
+}
+
+/* ========== 按钮系统 ========== */
+.btn-extreme {
+  background: rgba(19, 236, 91, 0.2);
+  border: 2rpx solid rgba(19, 236, 91, 0.4);
+  color: #FFFFFF;
+  backdrop-filter: blur(20rpx);
+  transition: all 0.3s ease;
+}
+
+.btn-extreme-hover {
+  background: rgba(19, 236, 91, 0.3);
+  border-color: rgba(19, 236, 91, 0.6);
+  transform: scale(0.95);
+}
+
+.btn-balanced {
+  background: var(--primary-color, #13EC5B);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(19, 236, 91, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-balanced-hover {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(19, 236, 91, 0.2);
+}
+
+.btn-custom {
+  background: var(--btn-bg, var(--primary-color, #13EC5B));
+  color: var(--btn-text, #FFFFFF);
+  box-shadow: var(--btn-shadow, 0 8rpx 20rpx rgba(19, 236, 91, 0.3));
+}
+
+/* ========== 深色模式适配 ========== */
+@media (prefers-color-scheme: dark) {
+  .bg-clean {
+    background: linear-gradient(135deg, 
+      #0D0D0D 0%, 
+      #1A1A1A 50%, 
+      #0D0D0D 100%);
+  }
+
+  .card-balanced {
+    background: rgba(30, 30, 30, 0.9);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .text-balanced {
+    color: #FFFFFF;
+  }
+
+  .text-secondary-balanced {
+    color: #B8C5D6;
+  }
+}
+
+/* ========== 通用工具类 ========== */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: 16rpx;
+}
+
+.gap-md {
+  gap: 24rpx;
+}
+
+.gap-lg {
+  gap: 32rpx;
+}
